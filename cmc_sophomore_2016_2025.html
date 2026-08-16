@@ -134,6 +134,11 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
 .ans-label{color:#8fa0bb;font-size:12px;letter-spacing:.12em;font-weight:700;padding-top:2px;}
 .ans-line div{color:#dbe3ef;}
 .ans-line div .katex{font-size:1.02em;}
+.steps{margin:0;padding-left:22px;display:grid;gap:7px;}
+.steps li{padding-left:2px;}
+.steps li::marker{color:var(--gold);font-weight:700;}
+.ans-line div .katex-display{margin:.45em 0;}
+.ans-line div .katex{font-size:1.02em;}
 .appendix{position:relative;z-index:1;margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;}
 .appendix h2{margin:0 0 14px;font-size:21px;font-family:"Noto Serif SC","Songti SC",serif;color:#fbf7ec;display:flex;align-items:center;gap:12px;}
 .appendix h2::before{content:"";width:5px;height:22px;border-radius:2px;background:var(--gold);}
@@ -198,10 +203,18 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求曲面 \(z=\dfrac{x^2}{2}+y^2\) 平行于平面 \(2x+2y-z=0\) 的切平面方程。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(2x+2y-z=3.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(F=\frac{x^2}{2}+y^2-z\)，切平面法向量 \((x_0,2y_0,-1)\parallel(2,2,-1)\)，得 \(x_0=2,y_0=1,z_0=3\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>设切点为 \(P(x_0,y_0,z_0)\)。令 \(F(x,y,z)=\frac{x^2}{2}+y^2-z\)，则曲面在 \(P\) 处的法向量为
+      \[
+      \nabla F(x_0,y_0,z_0)=(x_0,2y_0,-1).
+      \]</li>
+    <li>切平面平行于平面 \(2x+2y-z=0\)，故 \((x_0,2y_0,-1)\parallel(2,2,-1)\)，于是 \(x_0=2,\ y_0=1\)。</li>
+    <li>由切点在曲面上得 \(z_0=\frac{x_0^2}{2}+y_0^2=\frac42+1=3\)。</li>
+    <li>切平面方程为 \(2(x-2)+2(y-1)-(z-3)=0\)，整理得 \(2x+2y-z=3\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -214,10 +227,24 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(a,b,c,\mu>0\)，曲面 \(xyz=\mu\) 与曲面 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1\) 相切，求 \(\mu\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\mu=\dfrac{abc}{3\sqrt3}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>两曲面在切点法向量共线：\(yz,xz,xy\) 与 \(\left(\frac{2x}{a^2},\frac{2y}{b^2},\frac{2z}{c^2}\right)\) 成比例，结合切点满足两方程消元。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>设切点为 \(P(x,y,z)\)。两曲面的法向量分别为
+      \[
+      \mathbf n_1=\nabla(xyz-\mu)=(yz,zx,xy),\qquad
+      \mathbf n_2=\nabla\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1\right)=\left(\frac{2x}{a^2},\frac{2y}{b^2},\frac{2z}{c^2}\right).
+      \]</li>
+    <li>相切要求 \(\mathbf n_1\parallel\mathbf n_2\)，即存在 \(\lambda\) 使 \(yz=\lambda\frac{2x}{a^2},\ zx=\lambda\frac{2y}{b^2},\ xy=\lambda\frac{2z}{c^2}\)。</li>
+    <li>三式分别乘以 \(x,y,z\) 得
+      \[
+      xyz=2\lambda\frac{x^2}{a^2}=2\lambda\frac{y^2}{b^2}=2\lambda\frac{z^2}{c^2},
+      \]
+      所以 \(\frac{x^2}{a^2}=\frac{y^2}{b^2}=\frac{z^2}{c^2}\)。</li>
+    <li>又 \(P\) 在椭球面上，故 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\)，于是每一项都等于 \(\frac13\)，即 \(x^2=\frac{a^2}{3},\ y^2=\frac{b^2}{3},\ z^2=\frac{c^2}{3}\)。</li>
+    <li>从而 \(\mu=xyz=\frac{abc}{3\sqrt3}\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -230,10 +257,23 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">过三条直线 \(L_1:\begin{cases}x=0\\y-z=2\end{cases}\)，\(L_2:\begin{cases}x=0\\x+y-z+2=0\end{cases}\) 与 \(L_3:\begin{cases}x=\sqrt2\\y-z=0\end{cases}\) 的圆柱面方程为______。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(2x^2+y^2+z^2-2yz=4.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>三条直线方向均为 \((0,1,1)\)，求与三线垂直的截面圆，圆心在原点、半径 \(\sqrt2\)，再写点到轴线的距离。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>三条直线均为 \(x\) 方向固定、\(y-z\) 为常数的直线，方向向量都是 \((0,1,1)\)，因此圆柱面的母线平行于 \((0,1,1)\)。</li>
+    <li>在垂直于母线的截面中，取坐标 \(X=x,\ Y=\frac{y-z}{\sqrt2}\)。三条直线在该截面上分别对应三点：
+      \[
+      A(0,\sqrt2),\quad B(0,-\sqrt2),\quad C(\sqrt2,0).
+      \]</li>
+    <li>过 \(A,B,C\) 的圆圆心为 \(O(0,0)\)，半径为 \(\sqrt2\)，故截面圆方程为 \(X^2+Y^2=2\)。</li>
+    <li>代回 \(X=x,\ Y=\frac{y-z}{\sqrt2}\)，得圆柱面方程
+      \[
+      x^2+\frac{(y-z)^2}{2}=2
+      \quad\Longleftrightarrow\quad
+      2x^2+y^2+z^2-2yz=4.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -248,10 +288,28 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     (1) 问 \(\lambda\) 为何值时 \(|\overrightarrow{PQ}|\) 最小；
     (2) 设 (1) 中的 \(\lambda\) 满足 \(0<\lambda<\frac15\)，求 \(\alpha\) 的取值范围。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\lambda=\dfrac{1+2\cos\alpha}{5+4\cos\alpha};\quad \alpha\in\left(\dfrac{\pi}{2},\dfrac{2\pi}{3}\right).\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>用余弦定理写出 \(|\overrightarrow{PQ}|^2\) 关于 \(\lambda\) 的二次函数，配方求最小值；再由 \(0<\lambda<\frac15\) 反解 \(\alpha\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>设 \(\mathbf a=\overrightarrow{OA},\ \mathbf b=\overrightarrow{OB}\)，则 \(|\mathbf a|=1,\ |\mathbf b|=2,\ \mathbf a\cdot\mathbf b=2\cos\alpha\)。</li>
+    <li>由 \(\overrightarrow{PQ}=\overrightarrow{OQ}-\overrightarrow{OP}=\lambda\mathbf b-(1-\lambda)\mathbf a\)，得
+      \[
+      |\overrightarrow{PQ}|^2=(1-\lambda)^2+4\lambda^2-4\lambda(1-\lambda)\cos\alpha
+      =(5+4\cos\alpha)\lambda^2-2(1+2\cos\alpha)\lambda+1.
+      \]</li>
+    <li>这是关于 \(\lambda\) 的二次函数，对称轴为
+      \[
+      \lambda=\frac{1+2\cos\alpha}{5+4\cos\alpha}.
+      \]
+      因为 \(5+4\cos\alpha\ge1>0\)，该值确为最小值点，且可验证 \(0\le\lambda\le1\)。</li>
+    <li>由 \(0<\lambda<\frac15\) 得
+      \[
+      0<\frac{1+2\cos\alpha}{5+4\cos\alpha}<\frac15.
+      \]
+      分母恒正，解得 \(-\frac12<\cos\alpha<0\)。</li>
+    <li>又 \(\alpha\in[0,\pi]\)，故 \(\alpha\in\left(\frac{\pi}{2},\frac{2\pi}{3}\right)\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -264,10 +322,21 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">直线 \(L:\dfrac{x-1}{1}=\dfrac y1=\dfrac{z-1}{-1}\) 在平面 \(\pi:x-y+2z-1=0\) 上的投影直线的一个方向向量为______。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\((-4,-2,1)\)（或与之共线的任一非零向量）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>过 \(L\) 作与 \(\pi\) 垂直的平面束，其法向量与 \(\pi\) 的法向量垂直定出参数，再与 \(\pi\) 的法向量叉乘。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>直线 \(L\) 过点 \(P_0(1,0,1)\)，方向向量 \(\mathbf v=(1,1,-1)\)；平面 \(\pi\) 的法向量 \(\mathbf n=(1,-1,2)\)。</li>
+    <li>\(L\) 在 \(\pi\) 上的投影方向，等于 \(\mathbf v\) 沿 \(\pi\) 的切向分量：
+      \[
+      \mathbf v_{\parallel}=\mathbf v-\frac{\mathbf v\cdot\mathbf n}{|\mathbf n|^2}\mathbf n.
+      \]</li>
+    <li>计算 \(\mathbf v\cdot\mathbf n=1-1-2=-2,\ |\mathbf n|^2=6\)，故
+      \[
+      \mathbf v_{\parallel}=(1,1,-1)+\frac13(1,-1,2)=\left(\frac43,\frac23,-\frac13\right).
+      \]</li>
+    <li>与它共线的向量均可，答案可写为 \((-4,-2,1)\)（即上式的 \(-3\) 倍）。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -280,10 +349,24 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设平面过原点与点 \((6,-3,2)\)，且与平面 \(4x-y+2z-8=0\) 垂直，求该平面方程。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(2x+2y-3z=0.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>设平面法向量为 \(\vec n\)，由 \(\vec n\perp\overrightarrow{OP}\) 且 \(\vec n\perp(4,-1,2)\) 得 \(\vec n=(2,2,-3)\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>设所求平面法向量为 \(\mathbf n\)。平面过原点与点 \(P(6,-3,2)\)，故 \(\mathbf n\perp\overrightarrow{OP}=(6,-3,2)\)。</li>
+    <li>又与已知平面 \(4x-y+2z-8=0\) 垂直，故 \(\mathbf n\perp(4,-1,2)\)。</li>
+    <li>因此可取
+      \[
+      \mathbf n=\overrightarrow{OP}\times(4,-1,2)
+      =\begin{vmatrix}
+      \mathbf i&\mathbf j&\mathbf k\\
+      6&-3&2\\
+      4&-1&2
+      \end{vmatrix}
+      =(-4,-4,6)\parallel(2,2,-3).
+      \]</li>
+    <li>平面过原点，所以方程为 \(2x+2y-3z=0\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
@@ -306,10 +389,25 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设二元函数 \(f(x,y)\) 在平面上有连续的二阶偏导数。对任意角度 \(\alpha\)，令 \(g(t)=f(t\cos\alpha,t\sin\alpha)\)。若对任意 \(\alpha\) 都有 \(g'(0)=0\) 且 \(g''(0)>0\)，证明 \(f(0,0)\) 是 \(f(x,y)\) 的极小值。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>\(g'(0)=0\) 对所有方向成立推出梯度为零；\(g''(0)=\mathbf e^T H\mathbf e>0\) 对所有单位方向成立推出 Hessian 正定。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>记 \(\mathbf e=(\cos\alpha,\sin\alpha)\)。由复合函数求导：
+      \[
+      g'(0)=f_x(0,0)\cos\alpha+f_y(0,0)\sin\alpha.
+      \]
+      条件 \(g'(0)=0\) 对一切 \(\alpha\) 成立。</li>
+    <li>分别取 \(\alpha=0\) 与 \(\alpha=\frac{\pi}{2}\)，得 \(f_x(0,0)=0,\ f_y(0,0)=0\)，即梯度 \(\nabla f(0,0)=0\)。</li>
+    <li>再求方向二阶导：
+      \[
+      g''(0)=f_{xx}(0,0)\cos^2\alpha+2f_{xy}(0,0)\cos\alpha\sin\alpha+f_{yy}(0,0)\sin^2\alpha
+      =\mathbf e^T H\mathbf e,
+      \]
+      其中 \(H\) 是 \(f\) 在 \((0,0)\) 处的 Hessian 矩阵。</li>
+    <li>条件 \(g''(0)>0\) 对一切单位方向 \(\mathbf e\) 成立，即二次型 \(H\) 正定。</li>
+    <li>梯度为零且 Hessian 正定，故由多元函数极值充分条件，\(f(0,0)\) 是严格极小值。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -324,10 +422,36 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     (1) 求 \(\dfrac{\partial z}{\partial x}\) 与 \(\dfrac{\partial^2 z}{\partial x\partial y}\)；
     (2) 当 \(f=\varphi\)，且 \(\left.\dfrac{\partial^2 z}{\partial x\partial y}\right|_{x=a}=-by^2\) 时，求 \(f(y)\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\partial z}{\partial x}=f-\dfrac yx f'+2\varphi';\quad \dfrac{\partial^2 z}{\partial x\partial y}=-\dfrac y{x^2}f''-\dfrac{2x}{y^2}\varphi'';\quad f(y)=\dfrac{a^3b}{3}\left(\dfrac1{3y^2}-\dfrac{y^3}{6}\right)+C_1y+C_2.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>链式法则求偏导；代入 \(x=a\) 后令 \(y=au\)，再令 \(u\leftrightarrow \frac1u\) 联立解 \(f''(u)\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(u=\frac yx,\ v=\frac xy\)，则
+      \[
+      z_x=f(u)+x f'(u)\left(-\frac y{x^2}\right)+2y\varphi'(v)\left(\frac1y\right)
+      =f\left(\frac yx\right)-\frac yx f'\left(\frac yx\right)+2\varphi'\left(\frac xy\right).
+      \]</li>
+    <li>再对 \(y\) 求偏导：
+      \[
+      z_{xy}=-\frac y{x^2}f''\left(\frac yx\right)-\frac{2x}{y^2}\varphi''\left(\frac xy\right).
+      \]</li>
+    <li>当 \(f=\varphi\)，令 \(t=\frac ya\)，由 \(x=a\) 时 \(z_{xy}=-by^2\)，得
+      \[
+      -\frac ta f''(t)-\frac{2}{a t^2}f''\left(\frac1t\right)=-ba^2t^2.
+      \]</li>
+    <li>整理为
+      \[
+      t f''(t)+\frac{2}{t^2}f''\left(\frac1t\right)=ba^3t^2,
+      \]
+      再将 \(t\) 换成 \(\frac1t\)，联立解得
+      \[
+      f''(t)=\frac{2ba^3}{3}t^{-4}-\frac{ba^3}{3}t.
+      \]</li>
+    <li>积分两次：
+      \[
+      f(t)=\frac{ba^3}{9}t^{-2}-\frac{ba^3}{18}t^3+C_1t+C_2.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -340,10 +464,20 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(z=z(x,y)\) 是由方程 \(2\sin(x+2y-3z)=x+2y-3z\) 确定的二元隐函数，求 \(\dfrac{\partial z}{\partial x}+\dfrac{\partial z}{\partial y}\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(1.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>对方程两边分别关于 \(x,y\) 求偏导，注意 \(z_x,z_y\) 与 \(x,y\) 的对称性，相加即得。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(w=x+2y-3z\)，则方程变为 \(2\sin w=w\)。</li>
+    <li>设 \(F(w)=2\sin w-w\)，其导数为 \(F'(w)=2\cos w-1\)。在 \(F(w)=0\) 的根处可验证 \(F'(w)\ne0\)，故隐函数条件成立。</li>
+    <li>两边对 \(x\) 求偏导：
+      \[
+      (2\cos w-1)(1-3z_x)=0,
+      \]
+      由于 \(2\cos w-1\ne0\)，故 \(z_x=\frac13\)。</li>
+    <li>同理对 \(y\) 求偏导得 \((2\cos w-1)(2-3z_y)=0\)，故 \(z_y=\frac23\)。</li>
+    <li>于是 \(\frac{\partial z}{\partial x}+\frac{\partial z}{\partial y}=1\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -356,10 +490,32 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(z=f(x^2-y^2,xy)\)，且 \(f(u,v)\) 有连续的二阶偏导数，求 \(\dfrac{\partial^2 z}{\partial x\partial y}\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(f_2-4xy\,f_{11}+2(x^2-y^2)f_{12}+xy\,f_{22}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>先求 \(z_x=2x f_1+yf_2\)，再对 \(y\) 求导，注意 \(f_1,f_2\) 仍以 \(x^2-y^2,xy\) 为中间变量。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(u=x^2-y^2,\ v=xy\)，则
+      \[
+      z_x=f_1\cdot 2x+f_2\cdot y=2x f_1+y f_2.
+      \]</li>
+    <li>再对 \(y\) 求偏导：
+      \[
+      z_{xy}=\frac{\partial}{\partial y}(2x f_1)+\frac{\partial}{\partial y}(y f_2).
+      \]</li>
+    <li>注意 \(u_y=-2y,\ v_y=x\)，所以
+      \[
+      \frac{\partial}{\partial y}(2x f_1)=2x(-2y f_{11}+x f_{12})
+      =-4xy f_{11}+2x^2 f_{12},
+      \]
+      \[
+      \frac{\partial}{\partial y}(y f_2)=f_2+y(-2y f_{12}+x f_{22})
+      =f_2-2y^2 f_{12}+xy f_{22}.
+      \]</li>
+    <li>相加得
+      \[
+      z_{xy}=f_2-4xy f_{11}+2(x^2-y^2)f_{12}+xy f_{22}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -372,10 +528,32 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(z=f(xy,e^{x+y})\)，其中 \(f\) 具有二阶连续偏导数，求 \(\dfrac{\partial^2 z}{\partial x\partial y}\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(xy f_{11}+(x+y)e^{x+y}f_{12}+e^{2(x+y)}f_{22}+f_1+e^{x+y}f_2.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(u=xy,\ v=e^{x+y}\)，先求 \(z_x=yf_1+e^{x+y}f_2\)，再对 \(y\) 求偏导。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(u=xy,\ v=e^{x+y}\)，则
+      \[
+      z_x=f_1\cdot y+f_2\cdot e^{x+y}=y f_1+e^{x+y}f_2.
+      \]</li>
+    <li>对 \(y\) 求偏导：
+      \[
+      z_{xy}=\frac{\partial}{\partial y}(y f_1)+\frac{\partial}{\partial y}\left(e^{x+y}f_2\right).
+      \]</li>
+    <li>因 \(u_y=x,\ v_y=e^{x+y}\)，
+      \[
+      \frac{\partial}{\partial y}(y f_1)=f_1+y(x f_{11}+e^{x+y}f_{12})
+      =f_1+xy f_{11}+y e^{x+y}f_{12},
+      \]
+      \[
+      \frac{\partial}{\partial y}\left(e^{x+y}f_2\right)
+      =e^{x+y}f_2+e^{x+y}(x f_{12}+e^{x+y}f_{22}).
+      \]</li>
+    <li>整理得
+      \[
+      z_{xy}=xy f_{11}+(x+y)e^{x+y}f_{12}+e^{2(x+y)}f_{22}+f_1+e^{x+y}f_2.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -388,10 +566,26 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">用 Lagrange 乘子法求函数 \(f(x,y,z)=x+2y+3z\) 在平面 \(x-y+z=1\) 与圆柱面 \(x^2+y^2=1\) 的交线上的最大值。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(3+\sqrt{29}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>构造 \(L=x+2y+3z-\lambda(x-y+z-1)-\mu(x^2+y^2-1)\)，由驻点方程解出两个候选点并比较函数值。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>构造 Lagrange 函数
+      \[
+      L=x+2y+3z-\lambda(x-y+z-1)-\mu(x^2+y^2-1).
+      \]</li>
+    <li>令偏导为零：
+      \[
+      1-\lambda-2\mu x=0,\quad 2+\lambda-2\mu y=0,\quad 3-\lambda=0.
+      \]</li>
+    <li>由第三式得 \(\lambda=3\)；代入前两式得 \(2\mu x=-2,\ 2\mu y=5\)，即 \(\mu x=-1,\ \mu y=\frac52\)，故 \(y=-\frac52x\)。</li>
+    <li>与约束 \(x^2+y^2=1\) 联立，得两个驻点：
+      \[
+      \left(\frac{2}{\sqrt{29}},-\frac{5}{\sqrt{29}}\right),\quad
+      \left(-\frac{2}{\sqrt{29}},\frac{5}{\sqrt{29}}\right).
+      \]</li>
+    <li>由平面方程得 \(z=1-x+y\)，于是 \(f=x+2y+3z=3-2x+5y\)。分别代入两个点，最大值为 \(3+\sqrt{29}\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -403,12 +597,33 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
       <span class="q-pts">解答 · 14分</span>
     </div>
     <div class="q-body">设 \(z=f(x,y)\) 是区域 \(D=\{(x,y)\mid 0\le x\le1,\ 0\le y\le1\}\) 上的可微函数，\(f(0,0)=0\)，且 \(dz|_{(0,0)}=3dx+2dy\)。求极限
-    \(\displaystyle\lim_{x\to0+}\dfrac{\int_0^{x^2}dt\int_x^{t} f(t,u)\,du}{1-\sqrt[4]{1-x^4}}.\)</div>
+    \(\displaystyle\lim_{x\to0+}\dfrac{\int_0^{x^2}dt\int_x^{\sqrt t} f(t,u)\,du}{1-\sqrt[4]{1-x^4}}.\)</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(-2.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>交换二次积分次序后化为变上限积分，分母 \(\sim \frac14x^4\)；再用全微分把 \(f(\xi,x)\) 展开为 \(3\xi+2x+o(\sqrt{\xi^2+x^2})\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>交换积分次序。原式内层为 \(\int_x^{\sqrt t}f(t,u)du\)，注意当 \(x\to0+\) 时 \(\sqrt t\le x\)，故内层应写成
+      \[
+      \int_0^{x^2}dt\int_x^{\sqrt t}f(t,u)du
+      =-\int_0^xdu\int_0^{u^2}f(t,u)dt.
+      \]</li>
+    <li>令 \(G(x)=\int_0^{x^2}f(t,x)dt\)，则原极限为
+      \[
+      \lim_{x\to0+}\frac{-\int_0^x G(u)du}{1-\sqrt[4]{1-x^4}}.
+      \]</li>
+    <li>分母求导为 \(x^3(1-x^4)^{-3/4}\sim x^3\)。用洛必达法则，原极限等于
+      \[
+      -\lim_{x\to0+}\frac{G(x)}{x^3}
+      =-\lim_{x\to0+}\frac{1}{x^3}\int_0^{x^2}f(t,x)dt.
+      \]</li>
+    <li>由 \(dz|_{(0,0)}=3dx+2dy\)，在原点附近 \(f(t,x)=3t+2x+o\!\left(\sqrt{t^2+x^2}\right)\)。当 \(0\le t\le x^2\) 时，
+      \[
+      \int_0^{x^2}f(t,x)dt
+      =2x\cdot x^2+\frac32x^4+o(x^3)=2x^3+o(x^3).
+      \]</li>
+    <li>故极限为 \(-2\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
@@ -431,10 +646,29 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">某物体所在的空间区域为 \(\Omega:x^2+y^2+2z^2\le x+y+2z\)，密度函数为 \(\rho=x^2+y^2+z^2\)，求质量 \(M\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(M=\dfrac{5\pi}{3\sqrt2}=\dfrac{5\sqrt2\,\pi}{6}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>配方得中心在 \((\frac12,\frac12,\frac12)\) 的椭球，作平移伸缩变换化为单位球；偶次项积分、一次项利用奇偶性。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>配方：
+      \[
+      x^2+y^2+2z^2\le x+y+2z
+      \quad\Longleftrightarrow\quad
+      \left(x-\frac12\right)^2+\left(y-\frac12\right)^2+2\left(z-\frac12\right)^2\le1.
+      \]</li>
+    <li>令 \(u=x-\frac12,\ v=y-\frac12,\ w=\sqrt2\left(z-\frac12\right)\)，则区域变为单位球 \(u^2+v^2+w^2\le1\)，且 \(dxdydz=\frac1{\sqrt2}dudvdw\)。</li>
+    <li>密度化为
+      \[
+      \rho=\left(u+\frac12\right)^2+\left(v+\frac12\right)^2+\left(\frac w{\sqrt2}+\frac12\right)^2.
+      \]</li>
+    <li>一次项在单位球上积分为 0。利用对称性 \(\int_B u^2dV=\int_B v^2dV=\int_B w^2dV=\frac{4\pi}{15}\)，得
+      \[
+      \int_B\left(u^2+v^2+\frac12w^2+\frac34\right)dV
+      =\frac{4\pi}{15}+\frac{4\pi}{15}+\frac12\cdot\frac{4\pi}{15}+\frac34\cdot\frac{4\pi}{3}
+      =\frac{5\pi}{3}.
+      \]</li>
+    <li>故质量 \(M=\frac1{\sqrt2}\cdot\frac{5\pi}{3}=\frac{5\sqrt2\pi}{6}\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -447,10 +681,23 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">记曲面 \(z^2=x^2+y^2\) 和 \(z=\sqrt{4-x^2-y^2}\) 围成的空间区域为 \(V\)，求三重积分 \(\displaystyle\iiint_V z\,dxdydz\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(2\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>用球坐标（或柱坐标）：圆锥面与上半球面交于 \(\varphi=\frac\pi4\)，被积函数含 \(z\) 便于球坐标分离。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>区域由圆锥面 \(z=\sqrt{x^2+y^2}\) 与上半球面 \(z=\sqrt{4-x^2-y^2}\) 围成，即球坐标中 \(0\le\rho\le2,\ 0\le\varphi\le\frac\pi4,\ 0\le\theta\le2\pi\)。</li>
+    <li>球坐标下 \(z=\rho\cos\varphi,\ dV=\rho^2\sin\varphi\,d\rho d\varphi d\theta\)。</li>
+    <li>于是
+      \[
+      I=\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_0^2
+      \rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho d\varphi d\theta.
+      \]</li>
+    <li>分离变量：
+      \[
+      I=2\pi\cdot\left[\frac{\rho^4}{4}\right]_0^2\cdot\left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/4}
+      =2\pi\cdot4\cdot\frac14=2\pi.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -463,10 +710,29 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">计算三重积分 \(\displaystyle\iiint_V (x^2+y^2)\,dV\)，其中 \(V\) 由 \(x^2+y^2+(z-2)^2\ge4\)，\(x^2+y^2+(z-1)^2\le9\)，\(z\ge0\) 围成的空心立体。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{256\pi}{3}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>大球积分减去小球积分，再补上圆柱形“缺口”；或直接分区域用球坐标/柱坐标计算。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>区域是“大球 \(x^2+y^2+(z-1)^2\le9\) 且 \(z\ge0\)”挖去“小球 \(x^2+y^2+(z-2)^2\le4\)”。小球恰好与 \(z=0\) 相切，故其整体都满足 \(z\ge0\)。</li>
+    <li>大球部分：令 \(u=z-1\)，截面半径平方 \(R^2=9-u^2\)，故
+      \[
+      I_1=\int_0^4\int_0^{2\pi}\int_0^{\sqrt{9-(z-1)^2}}r^3\,drd\theta dz
+      =\frac{\pi}{2}\int_{-1}^3(9-u^2)^2du
+      =\frac{512\pi}{5}.
+      \]</li>
+    <li>小球部分：对球心在原点的半径 2 的球，
+      \[
+      I_2=\iiint_{B_2}(x^2+y^2)dV
+      =\frac23\iiint_{B_2}(x^2+y^2+z^2)dV
+      =\frac23\cdot4\pi\int_0^2r^4dr
+      =\frac{256\pi}{15}.
+      \]</li>
+    <li>所求积分为
+      \[
+      I=I_1-I_2=\frac{512\pi}{5}-\frac{256\pi}{15}=\frac{256\pi}{3}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -479,10 +745,37 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求三重积分 \(\displaystyle\iiint_\Omega \dfrac{xyz}{x^2+y^2}\,dxdydz\)，其中 \(\Omega\) 由曲面 \((x^2+y^2+z^2)^2=2xy\) 围成（第一卦限部分）。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac1{72}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>作球坐标 \(x=\rho\sin\varphi\cos\theta,\ y=\rho\sin\varphi\sin\theta,\ z=\rho\cos\varphi\)，边界化为 \(\rho^2=2\sin^2\varphi\sin\theta\cos\theta\)，再分离积分。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>作球坐标变换：
+      \[
+      x=\rho\sin\varphi\cos\theta,\quad y=\rho\sin\varphi\sin\theta,\quad z=\rho\cos\varphi.
+      \]
+      边界 \((x^2+y^2+z^2)^2=2xy\) 化为 \(\rho^2=2\sin^2\varphi\sin\theta\cos\theta\)。</li>
+    <li>第一卦限中 \(0\le\theta\le\frac\pi2,\ 0\le\varphi\le\frac\pi2\)，且
+      \[
+      0\le\rho\le\sqrt{2\sin^2\varphi\sin\theta\cos\theta}.
+      \]</li>
+    <li>被积函数
+      \[
+      \frac{xyz}{x^2+y^2}
+      =\frac{\rho^3\sin^2\varphi\cos\varphi\sin\theta\cos\theta}{\rho^2\sin^2\varphi}
+      =\rho\cos\varphi\sin\theta\cos\theta,
+      \]
+      \(dV=\rho^2\sin\varphi\,d\rho d\varphi d\theta\)。</li>
+    <li>先对 \(\rho\) 积分：
+      \[
+      \int_0^{\rho_{\max}}\rho^3d\rho=\sin^4\varphi\sin^2\theta\cos^2\theta.
+      \]</li>
+    <li>于是
+      \[
+      I=\int_0^{\pi/2}\sin^5\varphi\cos\varphi\,d\varphi
+      \cdot\int_0^{\pi/2}\sin^3\theta\cos^3\theta\,d\theta
+      =\frac16\cdot\frac1{12}=\frac1{72}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -496,10 +789,25 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">已知 \(\displaystyle\int_0^{+\infty}\dfrac{\sin x}{x}\,dx=\dfrac\pi2\)，求二重积分
     \(\displaystyle\int_0^{+\infty}\!\!\int_0^{+\infty}\dfrac{\sin x}{x}\cdot\dfrac{\sin(x+y)}{x+y}\,dxdy\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi^2}{8}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(u=x+y\)，把区域化为 \(0\le x<+\infty,\ x\le u<+\infty\)；补成矩形域，利用 \(F(x)=\int_0^x\frac{\sin u}{u}du\) 分部积分。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(u=x+y\)，保持 \(x\) 不变，则 \(y=u-x,\ dy=du\)，区域 \(x\ge0,\ y\ge0\) 变为 \(0\le x\le u<+\infty\)。</li>
+    <li>于是
+      \[
+      I=\int_0^{+\infty}\!\!\int_0^u\frac{\sin x}{x}\cdot\frac{\sin u}{u}\,dxdu.
+      \]</li>
+    <li>设 \(F(u)=\int_0^u\frac{\sin x}{x}dx\)，则 \(F'(u)=\frac{\sin u}{u}\)，故
+      \[
+      I=\int_0^{+\infty}F'(u)F(u)du
+      =\left[\frac12F(u)^2\right]_0^{+\infty}.
+      \]</li>
+    <li>已知 \(\lim_{u\to+\infty}F(u)=\frac\pi2,\ F(0)=0\)，所以
+      \[
+      I=\frac12\left(\frac\pi2\right)^2=\frac{\pi^2}{8}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -512,10 +820,24 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">记 \(D=\{(x,y)\mid x^2+y^2\le\pi\}\)，求 \(\displaystyle\iint_D \left[\sin x^2\cos y^2+x\sqrt{x^2+y^2}\right]dxdy\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>第二项关于 \(x\) 为奇函数，圆域对称性积分为零；第一项与 \(\sin y^2\cos x^2\) 相加后用正弦和角公式。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>圆域 \(D\) 关于 \(x=0\) 对称，而 \(x\sqrt{x^2+y^2}\) 关于 \(x\) 为奇函数，故该项积分为 0。</li>
+    <li>记 \(J=\iint_D\sin x^2\cos y^2\,dxdy\)。由轮换对称性也有 \(J=\iint_D\sin y^2\cos x^2\,dxdy\)。</li>
+    <li>两式相加：
+      \[
+      2J=\iint_D\left(\sin x^2\cos y^2+\sin y^2\cos x^2\right)dxdy
+      =\iint_D\sin(x^2+y^2)\,dxdy.
+      \]</li>
+    <li>极坐标计算：
+      \[
+      2J=\int_0^{2\pi}\!\!\int_0^{\sqrt\pi}r\sin r^2\,drd\theta
+      =2\pi\left[-\frac12\cos r^2\right]_0^{\sqrt\pi}=2\pi.
+      \]</li>
+    <li>故 \(J=\pi\)，原积分也为 \(\pi\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -528,10 +850,28 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">记 \(D=\{(x,y)\mid 0\le x+y\le\frac\pi2,\ 0\le x-y\le\frac\pi2\}\)，求 \(\displaystyle\iint_D y\sin(x+y)\,dxdy\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi}{8}-\dfrac{\pi^2}{32}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>用变量代换 \(u=x+y,\ v=x-y\)，Jacobian 为 \(-\frac12\)；或利用对称性把区域化为三角形。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(u=x+y,\ v=x-y\)，则 \(x=\frac{u+v}{2},\ y=\frac{u-v}{2}\)。</li>
+    <li>Jacobi 行列式
+      \[
+      \left|\frac{\partial(x,y)}{\partial(u,v)}\right|
+      =\left|\det\begin{pmatrix}\frac12&\frac12\\\frac12&-\frac12\end{pmatrix}\right|
+      =\frac12.
+      \]</li>
+    <li>区域变为 \(0\le u\le\frac\pi2,\ 0\le v\le\frac\pi2\)，被积函数 \(y\sin(x+y)=\frac{u-v}{2}\sin u\)。</li>
+    <li>于是
+      \[
+      I=\frac14\int_0^{\pi/2}\!\!\int_0^{\pi/2}(u-v)\sin u\,dudv.
+      \]</li>
+    <li>拆成两项：
+      \[
+      I=\frac14\left(\frac\pi2\int_0^{\pi/2}u\sin u\,du-\frac{\pi^2}{8}\int_0^{\pi/2}\sin u\,du\right)
+      =\frac{\pi}{8}-\frac{\pi^2}{32}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -542,12 +882,30 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
       <span class="q-session">第15届A类</span>
       <span class="q-pts">解答 · 14分</span>
     </div>
-    <div class="q-body">设 \(\Sigma\) 是以 \((0,4,0)\) 为顶点且与球面 \(\Sigma_2:x^2+y^2+z^2=1\ (y>0)\) 相切的锥面，求锥面 \(\Sigma\) 与 \(\Sigma_2\) 所围空间区域的体积。</div>
+    <div class="q-body">设 \(\Sigma\) 是以 \((0,4,0)\) 为顶点且与椭球面 \(\Sigma_2:\dfrac{x^2}{3}+\dfrac{y^2}{4}+\dfrac{z^2}{3}=1\ (y>0)\) 相切的锥面，求锥面 \(\Sigma\) 与 \(\Sigma_2\) 所围空间区域的体积。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>先求 \(xOy\) 面上过 \((0,4)\) 的椭圆的切线，定出切平面 \(y=1\)；再分别计算圆锥体积与球冠体积并相减。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>在 \(xOy\) 平面上考虑椭圆 \(\frac{x^2}{3}+\frac{y^2}{4}=1\)。过点 \((0,4)\) 的切线斜率为
+      \[
+      \frac{y-4}{x}=-\frac{4x}{3y},
+      \]
+      与椭圆方程联立得切点 \(\left(\pm\frac32,1\right)\)。</li>
+    <li>于是锥面与椭球面 \(\Sigma_2:\frac{x^2}{3}+\frac{y^2}{4}+\frac{z^2}{3}=1\ (y>0)\) 的切触圆位于平面 \(y=1\)，半径为 \(\frac32\)。</li>
+    <li>圆锥体积：
+      \[
+      V_1=\frac13\pi\left(\frac32\right)^2(4-1)=\frac{9\pi}{4}.
+      \]</li>
+    <li>椭球被切下的顶部（\(1\le y\le2\)）体积为
+      \[
+      V_2=\int_1^2\iint_{x^2+z^2\le3(1-y^2/4)}dxdzdy
+      =\int_1^2\pi\cdot3\left(1-\frac{y^2}{4}\right)dy
+      =\frac{5\pi}{4}.
+      \]</li>
+    <li>所求体积 \(V=V_1-V_2=\frac{9\pi}{4}-\frac{5\pi}{4}=\pi\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -560,10 +918,26 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">计算 \(\displaystyle\int_0^1 dx\int_x^{\sqrt x}\dfrac{\cos y}{y}\,dy\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(1-\cos 1.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>交换积分次序：区域化为 \(0\le y\le1,\ y^2\le x\le y\)，再对 \(x\) 积分。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>原积分的区域为 \(0\le x\le1,\ x\le y\le\sqrt x\)，等价于 \(0\le y\le1,\ y^2\le x\le y\)。</li>
+    <li>交换积分次序：
+      \[
+      I=\int_0^1dy\int_{y^2}^y\frac{\cos y}{y}dx.
+      \]</li>
+    <li>内层对 \(x\) 积分：
+      \[
+      I=\int_0^1\frac{\cos y}{y}\cdot(y-y^2)dy
+      =\int_0^1(1-y)\cos y\,dy.
+      \]</li>
+    <li>分部积分：
+      \[
+      I=\left[(1-y)\sin y\right]_0^1+\int_0^1\sin y\,dy
+      =1-\cos 1.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -576,10 +950,27 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(D:x^2+y^2\le r^2\ (r>0)\)，求 \(\displaystyle\lim_{r\to0+}\dfrac{\iint_D\left(e^{x^2+y^2}-1\right)dxdy}{r^4}\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac\pi2.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>极坐标化后积分为 \(\pi(e^{r^2}-1-r^2)\)，再用 \(e^{u}=1+u+\frac{u^2}{2}+o(u^2)\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>用极坐标：
+      \[
+      \iint_D\left(e^{x^2+y^2}-1\right)dxdy
+      =\int_0^{2\pi}\!\!\int_0^r\left(e^{\rho^2}-1\right)\rho\,d\rho d\theta
+      =\pi\left(e^{r^2}-1-r^2\right).
+      \]</li>
+    <li>由 Taylor 展开 \(e^u=1+u+\frac{u^2}{2}+o(u^2)\)，令 \(u=r^2\)，得
+      \[
+      e^{r^2}-1-r^2=\frac{r^4}{2}+o(r^4).
+      \]</li>
+    <li>故
+      \[
+      \lim_{r\to0+}\frac{\iint_D\left(e^{x^2+y^2}-1\right)dxdy}{r^4}
+      =\lim_{r\to0+}\frac{\pi\cdot\frac{r^4}{2}}{r^4}
+      =\frac\pi2.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
@@ -603,10 +994,33 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设曲线 \(L\) 为 \(x^2+y^2+z^2=1\)，\(x+z=1\)，\(x\ge0,\ y\ge0,\ z\ge0\) 上从 \(A(1,0,0)\) 到 \(B(0,0,1)\) 的一段，求曲线积分
     \(\displaystyle I=\int_L y\,dx+z\,dy+x\,dz\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(I=\dfrac12-\dfrac{\pi}{2\sqrt2}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>把 \(L\) 参数化为 \(x=\frac12(1+\cos t),\ y=\frac1{\sqrt2}\sin t,\ z=\frac12(1-\cos t)\)（\(t:0\to\pi\)）后代入计算。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>由 \(x+z=1\) 得 \(z=1-x\)，代入球面方程：
+      \[
+      x^2+y^2+(1-x)^2=1
+      \quad\Longleftrightarrow\quad
+      2\left(x-\frac12\right)^2+y^2=\frac12.
+      \]</li>
+    <li>故可参数化
+      \[
+      x=\frac12(1+\cos t),\quad y=\frac1{\sqrt2}\sin t,\quad z=\frac12(1-\cos t),\quad 0\le t\le\pi.
+      \]</li>
+    <li>微分：
+      \[
+      dx=-\frac12\sin t\,dt,\quad dy=\frac1{\sqrt2}\cos t\,dt,\quad dz=\frac12\sin t\,dt.
+      \]</li>
+    <li>代入 \(I=\int_L ydx+zdy+xdz\)：
+      \[
+      I=\int_0^\pi\left[-\frac{\sin^2 t}{2\sqrt2}+\frac{\cos t-\cos^2t}{2\sqrt2}+\frac{\sin t+\sin t\cos t}{4}\right]dt.
+      \]</li>
+    <li>利用对称性，\(\sin t\cos t\) 项在 \(0\) 到 \(\pi\) 上积分为 0，得
+      \[
+      I=\frac12-\frac{\pi}{2\sqrt2}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -621,10 +1035,26 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     \(\displaystyle\int_L\left[y(2-f(x^2-y^2))\right]dx+xf(x^2-y^2)\,dy\)
     与路径无关，其中 \(L\) 为任一不与直线 \(y=\pm x\) 相交的分段光滑闭曲线。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(f(x^2-y^2)=1-\dfrac1{x^2-y^2}.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>由 \(\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}\) 得 \((tf(t))'=1\)，结合 \(f(1)=0\) 得 \(f(t)=1-\frac1t\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>记 \(P=y(2-f(x^2-y^2)),\ Q=xf(x^2-y^2)\)。曲线积分与路径无关的充要条件是
+      \[
+      \frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}.
+      \]</li>
+    <li>令 \(t=x^2-y^2\)，计算：
+      \[
+      \frac{\partial Q}{\partial x}=f(t)+2x^2f'(t),\qquad
+      \frac{\partial P}{\partial y}=2-f(t)+2y^2f'(t).
+      \]</li>
+    <li>相等得 \(f(t)+tf'(t)=1\)，即 \((tf(t))'=1\)。</li>
+    <li>积分得 \(tf(t)=t+C\)。由 \(f(1)=0\) 得 \(C=-1\)。</li>
+    <li>所以 \(f(t)=1-\frac1t\)，即
+      \[
+      f(x^2-y^2)=1-\frac1{x^2-y^2}.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -639,10 +1069,37 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     \(f(x,y,z)=a_1x^4+a_2y^4+a_3z^4+3a_4x^2y^2+3a_5y^2z^2+3a_6x^2z^2\)，
     计算曲面积分 \(\displaystyle\iint_\Sigma f(x,y,z)\,dS\)，其中 \(\Sigma:x^2+y^2+z^2=1\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{4\pi}{5}\sum_{i=1}^{6}a_i.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>用 Euler 齐次函数定理得 \(xf_x+yf_y+zf_z=4f\)，再结合外法向方向余弦，用 Gauss 公式与轮换对称性。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>因 \(f\) 是 4 次齐次函数，由 Euler 公式：
+      \[
+      xf_x+yf_y+zf_z=4f.
+      \]</li>
+    <li>在单位球面 \(\Sigma\) 上，外法向量 \(\mathbf n=(x,y,z)\)，故 \(\nabla f\cdot\mathbf n=4f\)。于是
+      \[
+      \iint_\Sigma f\,dS=\frac14\iint_\Sigma\nabla f\cdot\mathbf n\,dS.
+      \]</li>
+    <li>由 Gauss 公式：
+      \[
+      \iint_\Sigma f\,dS=\frac14\iiint_{x^2+y^2+z^2\le1}\Delta f\,dV.
+      \]</li>
+    <li>逐项求 Laplacian：
+      \[
+      \Delta(x^4)=12x^2,\quad \Delta(3x^2y^2)=6(x^2+y^2),
+      \]
+      其余项同理。合并后
+      \[
+      \Delta f=12(a_1x^2+a_2y^2+a_3z^2)+6a_4(x^2+y^2)+6a_5(y^2+z^2)+6a_6(x^2+z^2).
+      \]</li>
+    <li>单位球内 \(\int x^2dV=\int y^2dV=\int z^2dV=\frac{4\pi}{15}\)，所以
+      \[
+      \iint_\Sigma f\,dS
+      =\frac14\cdot\frac{4\pi}{15}\cdot12\sum_{i=1}^6a_i
+      =\frac{4\pi}{5}\sum_{i=1}^6a_i.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -655,10 +1112,23 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(\Sigma\) 是平面 \(y+z=5\) 被圆柱面 \(x^2+y^2=25\) 截得的部分，求 \(\displaystyle\iint_\Sigma (x+y+z)\,dS\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(125\sqrt2\,\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>在 \(\Sigma\) 上 \(y+z=5\)，\(dS=\sqrt2\,dxdy\)，投影区域为圆盘 \(x^2+y^2\le25\)；\(x\) 项为奇函数。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>在 \(\Sigma\) 上 \(z=5-y\)，所以 \(dS=\sqrt{1+z_x^2+z_y^2}\,dxdy=\sqrt2\,dxdy\)。</li>
+    <li>投影区域为圆盘 \(D:x^2+y^2\le25\)。</li>
+    <li>被积函数化为
+      \[
+      x+y+z=x+y+5-y=x+5.
+      \]</li>
+    <li>由于 \(D\) 关于 \(x=0\) 对称，\(\iint_D x\,dxdy=0\)。</li>
+    <li>故
+      \[
+      \iint_\Sigma(x+y+z)dS
+      =\sqrt2\cdot5\cdot25\pi=125\sqrt2\pi.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -672,10 +1142,28 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设 \(L\) 为圆周 \(x^2+y^2=9\)，取逆时针方向，求曲线积分
     \(\displaystyle\oint_L \dfrac{-y}{4x^2+y^2}\,dx+\dfrac{x}{4x^2+y^2}\,dy\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>被积式在除原点外满足 \(\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}\)，可直接参数化 \(x=3\cos\theta,y=3\sin\theta\)；或挖去原点后用 Green 公式。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>令 \(x=3\cos\theta,\ y=3\sin\theta,\ \theta:0\to2\pi\)，则
+      \[
+      dx=-3\sin\theta\,d\theta,\quad dy=3\cos\theta\,d\theta.
+      \]</li>
+    <li>分母
+      \[
+      4x^2+y^2=36\cos^2\theta+9\sin^2\theta=9(4\cos^2\theta+\sin^2\theta).
+      \]</li>
+    <li>分子
+      \[
+      -y\,dx+x\,dy=9(\sin^2\theta+\cos^2\theta)d\theta=9d\theta.
+      \]</li>
+    <li>于是
+      \[
+      I=\int_0^{2\pi}\frac{d\theta}{4\cos^2\theta+\sin^2\theta}.
+      \]</li>
+    <li>利用公式 \(\int_0^{2\pi}\frac{d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab}\)，取 \(a=2,b=1\)，得 \(I=\pi\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -690,10 +1178,30 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     \(\displaystyle I=\iint_S (x^2-x)\,dydz+(y^2-y)\,dzdx+(z^2-z)\,dxdy\)，
     其中 \(S\) 是上半球面 \(x^2+y^2+z^2=R^2\ (z\ge0)\) 的上侧。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi R^4}{2}-2\pi R^3=\pi R^3\left(\dfrac R2-2\right).\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>补底面后用 Gauss 公式，化为 \(\iiint_\Omega(2(x+y+z)-3)dV\)，再由对称性只剩 \(2z-3\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>补上底面 \(D:z=0,\ x^2+y^2\le R^2\)，与 \(S\) 组成封闭上半球面的外侧。</li>
+    <li>由 Gauss 公式：
+      \[
+      \iint_{S+D}\mathbf F\cdot\mathbf n\,dS
+      =\iiint_\Omega\left[(2x-1)+(2y-1)+(2z-1)\right]dV
+      =\iiint_\Omega\left(2(x+y+z)-3\right)dV.
+      \]</li>
+    <li>上半球内 \(x,y\) 的积分为 0，而
+      \[
+      \iiint_\Omega z\,dV=\frac{\pi R^4}{4},\qquad
+      \iiint_\Omega dV=\frac{2\pi R^3}{3}.
+      \]</li>
+    <li>所以
+      \[
+      \iint_{S+D}\mathbf F\cdot\mathbf n\,dS
+      =2\cdot\frac{\pi R^4}{4}-3\cdot\frac{2\pi R^3}{3}
+      =\frac{\pi R^4}{2}-2\pi R^3.
+      \]</li>
+    <li>在底面 \(z=0\) 上，被积函数第三分量为 \(z^2-z=0\)，故底面贡献为 0。因此原积分等于上式。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -707,10 +1215,30 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设曲线 \(L\) 为球面 \(x^2+y^2+z^2=4\) 与平面 \(x+y+z=3\) 的交线，求曲线积分
     \(\displaystyle\oint_L (x^2+2xy)\,ds\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(6\pi.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>交线为圆心 \((1,1,1)\)、半径 1 的圆；利用 \(x,y,z\) 轮换对称性，把 \(x^2\) 与 \(xy\) 的积分转化为 \(x^2+y^2+z^2\) 与 \((x+y+z)^2\) 的积分。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>平面 \(x+y+z=3\) 到球心 \((0,0,0)\) 的距离为 \(\sqrt3\)，球半径为 2，故交线是半径 \(1\) 的圆，其圆心为 \((1,1,1)\)。</li>
+    <li>在该圆上，\(x+y+z=3\) 且 \(x^2+y^2+z^2=4\)。</li>
+    <li>把坐标写成 \(x=1+u_x\)，其中 \((u_x,u_y,u_z)\) 是平面 \(u_x+u_y+u_z=0\) 上半径 1 的圆。由圆的对称性：
+      \[
+      \oint_L u_x\,ds=0,\quad
+      \oint_L u_x^2\,ds=\pi\left(1-\frac13\right)=\frac{2\pi}{3},\quad
+      \oint_L u_xu_y\,ds=-\frac{\pi}{3}.
+      \]</li>
+    <li>所以
+      \[
+      \oint_L x^2ds=2\pi+\frac{2\pi}{3}=\frac{8\pi}{3},
+      \qquad
+      \oint_L xy\,ds=2\pi-\frac{\pi}{3}=\frac{5\pi}{3}.
+      \]</li>
+    <li>原积分
+      \[
+      \oint_L(x^2+2xy)ds
+      =\frac{8\pi}{3}+2\cdot\frac{5\pi}{3}=6\pi.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
@@ -733,10 +1261,30 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设 \(f(x)\) 在 \((-\infty,+\infty)\) 上可导，且 \(f(x)=f(x+2)=f(x+\sqrt3)\)。用 Fourier 级数理论证明 \(f(x)\) 为常数。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>由 \(f(x+2)=f(x)\) 知 \(f\) 以 2 为周期；比较 2 与 \(\sqrt3\) 两个周期的 Fourier 系数，由无理数关系推出 \(a_n=b_n=0\ (n\ge1)\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>由 \(f(x+2)=f(x)\)，将 \(f\) 展成周期 2 的 Fourier 级数：
+      \[
+      f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos n\pi x+b_n\sin n\pi x\right).
+      \]</li>
+    <li>由 \(f(x+\sqrt3)=f(x)\)，函数 \(f(x+\sqrt3)-f(x)\equiv0\)。</li>
+    <li>把该零函数的 Fourier 系数写出来。对每个 \(n\ge1\)，其系数为零可化为线性方程组
+      \[
+      \begin{cases}
+      a_n(\cos n\pi\sqrt3-1)-b_n\sin n\pi\sqrt3=0,\\
+      a_n\sin n\pi\sqrt3+b_n(\cos n\pi\sqrt3-1)=0.
+      \end{cases}
+      \]</li>
+    <li>其系数行列式为
+      \[
+      (\cos n\pi\sqrt3-1)^2+\sin^2n\pi\sqrt3
+      =2-2\cos n\pi\sqrt3.
+      \]
+      若行列式为 0，则 \(n\pi\sqrt3=2k\pi\)，即 \(n\sqrt3=2k\)。因 \(\sqrt3\) 是无理数，只有 \(n=k=0\)。</li>
+    <li>故对一切 \(n\ge1\) 有 \(a_n=b_n=0\)，所以 \(f(x)\equiv\frac{a_0}{2}\) 为常数。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -750,10 +1298,35 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设 \(\{a_n\}\) 与 \(\{b_n\}\) 均为正实数列，满足 \(a_1=b_1=1\)，且 \(b_n=a_nb_{n-1}-2\ (n=2,3,\dots)\)。又设 \(\{b_n\}\) 为有界数列，证明级数
     \(\displaystyle\sum_{n=1}^{\infty}\dfrac1{a_1a_2\cdots a_n}\) 收敛，并求其和。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>级数收敛，和为 \(\dfrac32.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>由递推式得 \(a_n=\left(1+\frac2{b_n}\right)\frac{b_n}{b_{n-1}}\)，从而 \(\frac{b_n}{a_1\cdots a_n}\to0\)；对部分和裂项求和。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>由 \(b_n=a_nb_{n-1}-2\) 得
+      \[
+      a_n=\left(1+\frac2{b_n}\right)\frac{b_n}{b_{n-1}}.
+      \]</li>
+    <li>于是
+      \[
+      a_1a_2\cdots a_n
+      =\left(1+\frac2{b_2}\right)\left(1+\frac2{b_3}\right)\cdots\left(1+\frac2{b_n}\right)b_n.
+      \]</li>
+    <li>因 \(\{b_n\}\) 有界，设 \(0<b_n\le M\)，则
+      \[
+      0<\frac{b_n}{a_1a_2\cdots a_n}
+      \le\left(1+\frac2M\right)^{-n+1}\to0.
+      \]</li>
+    <li>考虑部分和 \(S_n=\sum_{k=1}^n\frac1{a_1\cdots a_k}\)。当 \(k\ge2\) 时，利用 \(a_kb_{k-1}-b_k=2\)：
+      \[
+      \frac1{a_1\cdots a_k}
+      =\frac12\left(\frac{b_{k-1}}{a_1\cdots a_{k-1}}-\frac{b_k}{a_1\cdots a_k}\right).
+      \]</li>
+    <li>于是
+      \[
+      S_n=1+\frac12\left(b_1-\frac{b_n}{a_1\cdots a_n}\right)
+      \to1+\frac12=\frac32.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -767,10 +1340,22 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设正项级数 \(\sum_{n=1}^{\infty}a_n\) 收敛，证明：存在收敛的正项级数 \(\sum_{n=1}^{\infty}b_n\)，使得
     \(\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}=0\)。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>利用收敛级数的余项可任意小，构造分块 \(b_n=2^k a_n\)，使余项仍可被 \(\sum 2^k/3^k\) 控制。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>记余项 \(r_n=\sum_{j=n}^{\infty}a_j\)，则 \(r_n\to0\)。</li>
+    <li>取正整数列 \(n_0=0<n_1<n_2<\cdots\)，使 \(r_{n_{k-1}+1}<3^{-k}\)。</li>
+    <li>当 \(n_{k-1}<n\le n_k\) 时，令 \(b_n=2^k a_n\)。</li>
+    <li>则
+      \[
+      \sum_{n=n_{k-1}+1}^{n_k}b_n
+      =2^k\sum_{n=n_{k-1}+1}^{n_k}a_n
+      \le2^k r_{n_{k-1}+1}
+      <\left(\frac23\right)^k.
+      \]</li>
+    <li>于是 \(\sum b_n\le\sum(2/3)^k\) 收敛。且对第 \(k\) 块中的 \(n\)，有 \(\frac{a_n}{b_n}=2^{-k}\to0\)，故 \(\lim\frac{a_n}{b_n}=0\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -783,10 +1368,20 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n}}{n(2n-1)}\) 的收敛域。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\([-1,1].\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>收敛半径为 1；在 \(x=\pm1\) 处级数 \(\sum \frac{(-1)^{n-1}}{n(2n-1)}\) 绝对收敛。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>记 \(u_n(x)=\frac{(-1)^{n-1}x^{2n}}{n(2n-1)}\)。考虑绝对值级数：
+      \[
+      \left|\frac{u_{n+1}}{u_n}\right|
+      =x^2\cdot\frac{n(2n-1)}{(n+1)(2n+1)}
+      \to x^2.
+      \]</li>
+    <li>当 \(x^2<1\) 时绝对收敛；当 \(x^2>1\) 时发散，故收敛半径 \(R=1\)。</li>
+    <li>当 \(x=\pm1\) 时，级数为 \(\sum\frac{(-1)^{n-1}}{n(2n-1)}\)，其绝对值级数 \(\sum\frac1{n(2n-1)}\sim\sum\frac1{2n^2}\) 收敛。</li>
+    <li>故端点也收敛，收敛域为 \([-1,1]\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -799,10 +1394,36 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">设数列 \(\{x_n\}\) 满足 \(x_0=\dfrac13\)，\(x_{n+1}=\dfrac{x_n^2}{1-x_n+x_n^2}\ (n\ge0)\)。证明无穷级数 \(\displaystyle\sum_{n=0}^{\infty}x_n\) 收敛，并求其和。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>和为 \(\dfrac12.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>证明 \(x_n\downarrow0\)；令 \(f(x)=\frac{x}{1+x}\)，注意到 \(x_{n+1}=f(f^{-1}(x_n)-x_n)\)，对 \(x_n=f^{-1}(x_n)-f^{-1}(x_{n+1})\) 求和。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>先证 \(0<x_{n+1}<x_n<1\)。由
+      \[
+      x_{n+1}=\frac{x_n^2}{1-x_n+x_n^2}<x_n
+      \quad\Longleftrightarrow\quad
+      x_n^2<x_n-x_n^2+x_n^3,
+      \]
+      等价于 \(x_n(1-x_n)^2>0\)，成立。</li>
+    <li>单调递减有下界 0，故 \(x_n\to L\)。对递推式取极限：
+      \[
+      L=\frac{L^2}{1-L+L^2}
+      \quad\Longrightarrow\quad
+      L(1-L)^2=0.
+      \]
+      因 \(L<1\)，故 \(L=0\)。</li>
+    <li>令 \(f(x)=\frac{x}{1+x}\)，则 \(f^{-1}(y)=\frac{y}{1-y}\)。</li>
+    <li>由递推式可验证
+      \[
+      x_n=f^{-1}(x_n)-f^{-1}(x_{n+1}).
+      \]</li>
+    <li>于是前 \(N+1\) 项和望远镜相消：
+      \[
+      \sum_{n=0}^N x_n=f^{-1}(x_0)-f^{-1}(x_{N+1})
+      \to f^{-1}\left(\frac13\right)-0
+      =\frac{1/3}{1-1/3}=\frac12.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -815,10 +1436,23 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n}}{n(2n-1)}\) 的收敛域与和函数。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>收敛域 \([-1,1]\)；和函数 \(S(x)=2x\arctan x-\ln(1+x^2).\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>两次求导得 \(S''(x)=2/(1+x^2)\)，积分得 \(S'=2\arctan x\)，再积分并利用 \(S(0)=0\)。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>设 \(S(x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n}}{n(2n-1)}\)。收敛半径与端点判断同前，收敛域为 \([-1,1]\)。</li>
+    <li>逐项求导：
+      \[
+      S'(x)=\sum_{n=1}^{\infty}\frac{2(-1)^{n-1}x^{2n-1}}{2n-1}
+      =2\arctan x.
+      \]</li>
+    <li>再积分，并利用 \(S(0)=0\)：
+      \[
+      S(x)=2\int_0^x\arctan t\,dt
+      =2x\arctan x-\ln(1+x^2).
+      \]</li>
+    <li>由幂级数在收敛端点处的连续性，该和函数在 \([-1,1]\) 上成立。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -829,12 +1463,32 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
       <span class="q-session">第16届B类</span>
       <span class="q-pts">解答 · 14分</span>
     </div>
-    <div class="q-body">求函数 \(f(x)=\dfrac{3x}{(x-1)(x+3)}\) 在 \(x=2\) 处的 Taylor 展开式，并确定其收敛域。</div>
+    <div class="q-body">求函数 \(f(x)=\dfrac{1}{(x-1)(x+3)}\) 在 \(x=2\) 处的 Taylor 展开式，并确定其收敛域。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\(\displaystyle f(x)=\frac14\sum_{n=0}^{\infty}(-1)^n\left(1-\frac1{5^{n+1}}\right)(x-2)^n,\quad x\in(1,3).\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>拆成 \(\frac14\left(\frac1{x-1}-\frac1{x+3}\right)\)，分别化为 \(\frac1{1+(x-2)}\) 与 \(\frac1{5+(x-2)}\) 的几何级数。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>先拆项：
+      \[
+      f(x)=\frac{1}{(x-1)(x+3)}
+      =\frac14\left(\frac1{x-1}-\frac1{x+3}\right).
+      \]</li>
+    <li>在 \(x=2\) 附近：
+      \[
+      \frac1{x-1}=\frac1{1+(x-2)}
+      =\sum_{n=0}^{\infty}(-1)^n(x-2)^n,\quad |x-2|<1,
+      \]
+      \[
+      \frac1{x+3}=\frac1{5+(x-2)}
+      =\frac15\sum_{n=0}^{\infty}(-1)^n\left(\frac{x-2}{5}\right)^n,\quad |x-2|<5.
+      \]</li>
+    <li>相减得
+      \[
+      f(x)=\frac14\sum_{n=0}^{\infty}(-1)^n\left(1-\frac1{5^{n+1}}\right)(x-2)^n.
+      \]</li>
+    <li>收敛域取两部分的交集 \(|x-2|<1\)，即 \(x\in(1,3)\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -848,10 +1502,36 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">证明：级数
     \(\displaystyle\sum_{n=1}^{\infty}\sum_{k=1}^{\infty}\dfrac{(-1)^{[\sqrt n]}}{n^2+k^2}\) 收敛，其中 \([x]\) 表示不超过 \(x\) 的最大整数。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>用积分估计 \(\sum_{k=1}^\infty\frac1{k^2+n^2}\) 逼近 \(\frac\pi{2n}\)，余项为 \(O(1/n^2)\)；再对 \(n\) 分段估计交错部分。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>先看内层和 \(A_n=\sum_{k=1}^{\infty}\frac1{k^2+n^2}\)。由递减函数的积分估计：
+      \[
+      \int_1^\infty\frac{dx}{x^2+n^2}<A_n<\int_0^\infty\frac{dx}{x^2+n^2}.
+      \]</li>
+    <li>而
+      \[
+      \int_0^\infty\frac{dx}{x^2+n^2}=\frac{\pi}{2n},
+      \qquad
+      \int_1^\infty\frac{dx}{x^2+n^2}=\frac{\pi}{2n}+O\!\left(\frac1{n^2}\right).
+      \]
+      故 \(A_n=\frac{\pi}{2n}+O\!\left(\frac1{n^2}\right)\)。</li>
+    <li>于是原级数可写为
+      \[
+      \sum_{n=1}^{\infty}(-1)^{[\sqrt n]}A_n
+      =\frac\pi2\sum_{n=1}^{\infty}\frac{(-1)^{[\sqrt n]}}{n}
+      +\sum_{n=1}^{\infty}O\!\left(\frac1{n^2}\right).
+      \]
+      后一项绝对收敛。</li>
+    <li>对前一项按 \(m^2\le n<(m+1)^2\) 分组，每组内 \([\sqrt n]=m\)，符号为 \((-1)^m\)。</li>
+    <li>该组和
+      \[
+      B_m=\sum_{n=m^2}^{(m+1)^2-1}\frac1n
+      \sim\frac{2}{m}
+      \]
+      单调趋于 0，故交错级数 \(\sum(-1)^mB_m\) 收敛。因此原级数收敛。</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
@@ -875,10 +1555,29 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">设 \(f(x)\) 在 \([0,+\infty)\) 上是有界连续函数，证明：方程
     \(y''+14y'+13y=f(x)\) 的每一个解在 \([0,+\infty)\) 上都是有界函数。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>齐次通解为 \(C_1e^{-x}+C_2e^{-13x}\)；把方程改写为 \((y'+y)'+13(y'+y)=f\) 与 \((y'+13y)'+(y'+13y)=f\)，求出特解并作有界估计。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>特征方程为 \(r^2+14r+13=0\)，根为 \(r=-1,-13\)，齐次通解为
+      \[
+      y_h=C_1e^{-x}+C_2e^{-13x}.
+      \]</li>
+    <li>由常数变易法求特解。取 \(y_1=e^{-x},\ y_2=e^{-13x}\)，Wronski 行列式 \(W=-12e^{-14x}\)，故
+      \[
+      y_p=\frac{e^{-x}}{12}\int_0^x f(t)e^t\,dt-\frac{e^{-13x}}{12}\int_0^x f(t)e^{13t}\,dt.
+      \]</li>
+    <li>设 \(|f(x)|\le M\)，则
+      \[
+      |y_p|\le\frac{M}{12}\left(e^{-x}\int_0^xe^t\,dt+e^{-13x}\int_0^xe^{13t}\,dt\right).
+      \]</li>
+    <li>而
+      \[
+      e^{-x}\int_0^xe^t\,dt=1-e^{-x}\le1,\quad
+      e^{-13x}\int_0^xe^{13t}\,dt=\frac{1-e^{-13x}}{13}\le\frac1{13}.
+      \]</li>
+    <li>又 \(e^{-x},e^{-13x}\) 在 \([0,+\infty)\) 上有界，故任一解 \(y=y_h+y_p\) 都有界。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -891,10 +1590,31 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求微分方程 \(x\ln x\sin y+\cos y\,(1-x\cos y)\dfrac{dy}{dx}=0\) 的通解。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\((x+C)\cos y=\ln x.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>原方程化为 \(\sin y\,y'+\frac1{x\ln x}\cos y=\frac1{\ln x}\cos^2 y\)；令 \(u=\cos y\) 得 Bernoulli 方程，再令 \(w=1/u\) 化为一阶线性方程。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>将原方程化为
+      \[
+      \sin y\,y'+\frac{1}{x\ln x}\cos y=\frac{1}{\ln x}\cos^2y.
+      \]</li>
+    <li>令 \(u=\cos y\)，则 \(u'=-\sin y\,y'\)，方程变为
+      \[
+      u'-\frac{1}{x\ln x}u=-\frac{1}{\ln x}u^2.
+      \]
+      这是 Bernoulli 方程。</li>
+    <li>令 \(w=\frac1u\)，则 \(w'=-\frac{u'}{u^2}\)。原方程两边除以 \(u^2\)，得
+      \[
+      w'+\frac{1}{x\ln x}w=\frac{1}{\ln x}.
+      \]</li>
+    <li>积分因子 \(\mu=e^{\int\frac{dx}{x\ln x}}=\ln x\)，故
+      \[
+      (w\ln x)'=1
+      \quad\Longrightarrow\quad
+      w\ln x=x+C.
+      \]</li>
+    <li>代回 \(w=\sec y\)，得通解 \((x+C)\cos y=\ln x\)。</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -908,10 +1628,37 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     <div class="q-body">求微分方程
     \((x^2+y^2+3)\dfrac{dy}{dx}=2x\left(2y-\dfrac{x^2}{y}\right)\) 的通解。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\((y^2-2x^2-3)^3=C\,(y^2-x^2-1)^2.\)</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>化为 \(\frac{y\,dy}{x\,dx}=\frac{2(2y^2-x^2)}{x^2+y^2+3}\)；令 \(u=x^2,v=y^2\)，再作平移后令 \(W=V/U\) 化为可分离变量方程。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>原方程化为
+      \[
+      (x^2+y^2+3)y\frac{dy}{dx}=2x(2y^2-x^2).
+      \]</li>
+    <li>令 \(u=x^2,\ v=y^2\)，则 \(\frac{dv}{du}=\frac{y}{x}y'\)，方程变为
+      \[
+      (u+v+3)\frac{dv}{du}=2(2v-u).
+      \]</li>
+    <li>再令 \(U=u+2,\ V=v+1\)，即把奇点平移到原点，得齐次方程
+      \[
+      \frac{dV}{dU}=2\frac{2V-U}{U+V}.
+      \]</li>
+    <li>令 \(W=\frac VU\)，则 \(V=UW,\ \frac{dV}{dU}=W+U\frac{dW}{dU}\)。代入得
+      \[
+      U\frac{dW}{dU}=-\frac{(W-1)(W-2)}{1+W}.
+      \]</li>
+    <li>分离变量积分：
+      \[
+      \int\frac{1+W}{(W-1)(W-2)}dW=-\int\frac{dU}{U}
+      \quad\Longrightarrow\quad
+      \frac{(W-2)^3}{(W-1)^2}=\frac CU.
+      \]</li>
+    <li>代回原变量并整理，得
+      \[
+      (y^2-2x^2-3)^3=C(y^2-x^2-1)^2.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article>
@@ -924,10 +1671,38 @@ tbody tr:hover{background:rgba(255,255,255,.025);}
     </div>
     <div class="q-body">求微分方程 \((x^3-y^2)dx+(x^2y+xy)dy=0\) 的通解。</div>
     <details class="q-ans">
-      <summary>答案与思路</summary>
+      <summary>答案与详解</summary>
       <div class="ans-body">
         <div class="ans-line"><span class="ans-label">答案</span><div>\((1+x)\sqrt{x^2+y^2}=Cx\)（等价地 \(\left(\frac{1+x}{x}\right)^2y^2+(1+x)^2=C\)）。</div></div>
-        <div class="ans-line"><span class="ans-label">思路</span><div>方程可化为 \(xdx+ydy+y\,\frac{xdy-ydx}{x^2}=0\)，即 \(d(\sqrt{x^2+y^2})+d(\sqrt{1+(y/x)^2})=0\)；也可令 \(u=y^2\) 化为一阶线性方程。</div></div>
+        <div class="ans-line"><span class="ans-label">详解</span><div><ol class="steps">
+    <li>原方程可写为
+      \[
+      (x^3-y^2)dx+x(x+1)y\,dy=0.
+      \]</li>
+    <li>令 \(u=y^2\)，则 \(du=2y\,dy\)，方程化为
+      \[
+      \frac{du}{dx}=\frac{2}{x(x+1)}u-\frac{2x^2}{x+1}.
+      \]
+      这是关于 \(u\) 的一阶线性方程。</li>
+    <li>计算积分因子：
+      \[
+      \mu=e^{-\int\frac{2}{x(x+1)}dx}
+      =e^{-2(\ln x-\ln(x+1))}
+      =\frac{(x+1)^2}{x^2}.
+      \]</li>
+    <li>于是
+      \[
+      \frac{d}{dx}\left(u\frac{(x+1)^2}{x^2}\right)=-2(x+1).
+      \]
+      积分得
+      \[
+      u\frac{(x+1)^2}{x^2}=C-x^2-2x.
+      \]</li>
+    <li>代回 \(u=y^2\) 并整理，可得等价通解
+      \[
+      (1+x)\sqrt{x^2+y^2}=Cx.
+      \]</li>
+  </ol></div></div>
       </div>
     </details>
   </article></div>
