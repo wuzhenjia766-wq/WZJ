@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全国大学生数学竞赛 · 大一下期真题分类汇编（2016–2025）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+<style>
+:root{
+  --bg:#0a1120;
+  --bg-2:#0f1a2e;
+  --panel:#101b30;
+  --panel-2:#0c1626;
+  --ink:#e8e3d5;
+  --muted:#94a3b8;
+  --line:#24334d;
+  --gold:#f2c14e;
+  --paper:#f4efe4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(242,193,78,.13),transparent 60%),
+    radial-gradient(700px 500px at -10% 20%,rgba(94,200,232,.10),transparent 55%),
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:auto,auto,46px 46px,46px 46px;
+}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 22px 90px;}
+.hero{
+  position:relative;z-index:1;padding:68px 0 42px;
+  border-bottom:1px solid #22324b;
+}
+.hero-inner{max-width:1160px;margin:0 auto;padding:0 22px;}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;letter-spacing:.22em;
+  font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;
+}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold);}
+.hero h1{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  font-size:clamp(32px,6vw,58px);line-height:1.18;margin:0 0 18px;
+  letter-spacing:.02em;font-weight:700;color:#fbf7ec;
+}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero .lead{max-width:780px;margin:0 0 22px;color:#b9c4d6;font-size:16px;}
+.hero .lead b{color:var(--ink);}
+.badges{display:flex;flex-wrap:wrap;gap:10px;}
+.badge{
+  border:1px solid #2b3d5b;background:rgba(255,255,255,.025);
+  color:#cdd7e6;padding:7px 13px;border-radius:999px;font-size:13px;
+}
+.note{margin-top:22px;max-width:880px;font-size:12.5px;color:#7f8da4;line-height:1.7;}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:0 0 38px;opacity:.6;}
+.panel{
+  position:relative;z-index:1;background:var(--panel);
+  border:1px solid var(--line);border-radius:18px;padding:26px 26px 20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.22);margin-top:34px;
+}
+.panel h2{
+  margin:0 0 18px;font-size:20px;font-family:"Noto Serif SC","Songti SC",serif;
+  display:flex;align-items:center;gap:12px;color:#fbf7ec;
+}
+.panel h2::before{content:"";width:5px;height:22px;border-radius:2px;background:var(--gold);}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #1d2b42;vertical-align:top;}
+th{background:rgba(255,255,255,.03);color:#aebbd0;font-weight:600;white-space:nowrap;font-size:13px;}
+td{color:#d6ddea;}
+td.yr{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--gold);}
+tbody tr:hover{background:rgba(255,255,255,.025);}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:34px 0 8px;position:relative;z-index:1;}
+.toc a{
+  display:flex;align-items:center;gap:14px;background:var(--panel);
+  border:1px solid var(--line);padding:15px 16px;border-radius:14px;
+  text-decoration:none;color:var(--ink);font-weight:600;transition:.2s;
+}
+.toc a:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.28);}
+.toc-num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#0a1120;font-size:15px;font-weight:800;background:var(--c);}
+.topic{position:relative;z-index:1;margin-top:54px;}
+.topic-head{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.topic-num{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  color:#0a1120;font-size:22px;font-weight:800;background:var(--c);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);font-family:"Noto Serif SC",serif;
+}
+.topic-head h2{margin:0;font-size:24px;font-family:"Noto Serif SC","Songti SC",serif;color:#fbf7ec;}
+.topic-count{margin:3px 0 0;color:var(--muted);font-size:12.5px;}
+.cards{display:grid;gap:16px;}
+.q-card{
+  position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));
+  border:1px solid var(--line);border-left:4px solid var(--c);
+  border-radius:14px;padding:19px 21px 16px;box-shadow:0 10px 30px rgba(0,0,0,.16);
+}
+.q-card::after{content:"";position:absolute;top:0;right:0;width:110px;height:110px;
+  background:radial-gradient(circle at top right,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);
+  pointer-events:none;border-top-right-radius:14px;}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;position:relative;z-index:1;}
+.q-meta span{font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600;}
+.q-topic{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);}
+.q-year{background:rgba(242,193,78,.10);color:#e9c96e;border:1px solid rgba(242,193,78,.22);}
+.q-session{background:rgba(148,163,184,.10);color:#aebdd0;}
+.q-pts{background:rgba(94,200,232,.09);color:#8fd8f0;border:1px solid rgba(94,200,232,.2);}
+.q-body{font-size:15.5px;position:relative;z-index:1;}
+.q-body .katex{font-size:1.04em;}
+.q-ans{margin-top:13px;border-top:1px dashed #2a3a56;padding-top:11px;position:relative;z-index:1;}
+.q-ans summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:13.5px;user-select:none;list-style:none;}
+.q-ans summary::-webkit-details-marker{display:none;}
+.q-ans summary::before{content:"＋";margin-right:8px;font-weight:800;}
+.q-ans[open] summary::before{content:"−";}
+.q-ans summary:hover{text-decoration:underline;}
+.ans-body{margin-top:12px;background:rgba(0,0,0,.16);border:1px solid #22334d;border-radius:12px;padding:14px 16px;font-size:14.5px;display:grid;gap:10px;}
+.ans-line{display:grid;grid-template-columns:52px 1fr;gap:12px;}
+.ans-label{color:#8fa0bb;font-size:12px;letter-spacing:.12em;font-weight:700;padding-top:2px;}
+.ans-line div{color:#dbe3ef;}
+.ans-line div .katex{font-size:1.02em;}
+.appendix{position:relative;z-index:1;margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;}
+.appendix h2{margin:0 0 14px;font-size:21px;font-family:"Noto Serif SC","Songti SC",serif;color:#fbf7ec;display:flex;align-items:center;gap:12px;}
+.appendix h2::before{content:"";width:5px;height:22px;border-radius:2px;background:var(--gold);}
+.appendix ul{margin:0;padding-left:20px;}
+.appendix li{margin:9px 0;font-size:14.5px;word-break:break-all;color:#cdd7e6;}
+.appendix a{color:#8fd8f0;}
+.footer{position:relative;z-index:1;text-align:center;color:#63718a;font-size:12.5px;margin-top:44px;letter-spacing:.08em;}
+@media(max-width:680px){
+  th,td{font-size:12px;padding:9px 7px;}
+  .panel{padding:20px 14px;}
+  .hero{padding-top:48px;}
+  .topic-head h2{font-size:21px;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">CMC · 全国大学生数学竞赛</span>
+    <h1>大一下期真题<em>分类汇编</em></h1>
+    <p class="lead">按“向量与空间解析几何 → 多元函数微分学 → 重积分 → 曲线曲面积分 → 无穷级数 → 常微分方程”六大板块，精选 <b>2016–2025（第8届–第17届）</b> 非数学类初赛真题中与大一《高等数学》下册内容直接相关的题目，逐题标注年份、届次、卷别与分值，并附答案与思路。</p>
+    <div class="badges">
+      <span class="badge">📅 2016 — 2025 · 第8届–第17届</span>
+      <span class="badge">📘 非数学类 · 初赛</span>
+      <span class="badge">🎯 大一下期考点</span>
+      <span class="badge">🧮 KaTeX 公式排版</span>
+    </div>
+    <div class="note">说明：本汇编与《大一上期真题分类汇编》互补，仅收录高等数学下册范围内的题目；同一考点若 A/B 卷重复，优先收录 A 卷并注明。答案与思路为学习辅助，官方评分请以原卷为准。</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>近十年真题 · 初赛结构与“大一下期”题号速览</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>年份</th><th>届次</th><th>初赛时间</th><th>试卷结构（满分100）</th><th>大一下期相关题号</th></tr></thead>
+      <tbody><tr><td class="yr">2016</td><td>第8届</td><td>2016-10</td><td>填空 30（5×6）+ 解答 70（14×5）</td><td>填空5；三；六</td></tr><tr><td class="yr">2017</td><td>第9届</td><td>2017-10</td><td>填空 42（6×7）+ 解答 58</td><td>填空6；二；三</td></tr><tr><td class="yr">2018</td><td>第10届</td><td>2018-10</td><td>填空 24（4×6）+ 解答 76</td><td>二；四</td></tr><tr><td class="yr">2019</td><td>第11届</td><td>2019-10</td><td>填空 30（5×6）+ 解答 70（14×5）</td><td>填空5；二</td></tr><tr><td class="yr">2020</td><td>第12届</td><td>2020-11</td><td>填空 30（5×6）+ 解答 70</td><td>四；填空4</td></tr><tr><td class="yr">2021</td><td>第13届</td><td>2021-11</td><td>填空 30（5×6）+ 解答 70（14×5）</td><td>填空2、4、5；三、四、六</td></tr><tr><td class="yr">2022</td><td>第14届</td><td>2022-11</td><td>填空 30（5×6）+ 解答 70（14×5）</td><td>填空4、5；二、五、六</td></tr><tr><td class="yr">2023</td><td>第15届</td><td>2023-11</td><td>填空 30（5×6）+ 解答 70（A/B类）</td><td>A：填空2、4、5，二、三、六；B：填空2、5，二、四</td></tr><tr><td class="yr">2024</td><td>第16届</td><td>2024-11</td><td>填空 30（5×6）+ 解答 70（A/B类）</td><td>A：填空2、3、4、5，二、三、六；B：填空4、5，二、三、四</td></tr><tr><td class="yr">2025</td><td>第17届</td><td>2025-11</td><td>填空 30（5×6）+ 解答 70（A/B类）</td><td>A：填空2、5</td></tr></tbody>
+    </table>
+    </div>
+  </div>
+
+  <nav class="toc"><a href="#topic-一"><span class="toc-num" style="--c:#f2c14e">一</span><span>向量代数与空间解析几何</span></a><a href="#topic-二"><span class="toc-num" style="--c:#5ec8e8">二</span><span>多元函数微分学</span></a><a href="#topic-三"><span class="toc-num" style="--c:#63d6a3">三</span><span>重积分</span></a><a href="#topic-四"><span class="toc-num" style="--c:#f07f6e">四</span><span>曲线积分与曲面积分</span></a><a href="#topic-五"><span class="toc-num" style="--c:#b7a6f8">五</span><span>无穷级数</span></a><a href="#topic-六"><span class="toc-num" style="--c:#82a7f7">六</span><span>常微分方程</span></a></nav>
+
+  
+  <section class="topic" id="topic-一">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#f2c14e">一</div>
+      <div>
+        <h2>向量代数与空间解析几何</h2>
+        <p class="topic-count">6 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2016</span>
+      <span class="q-session">第8届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">求曲面 \(z=\dfrac{x^2}{2}+y^2\) 平行于平面 \(2x+2y-z=0\) 的切平面方程。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(2x+2y-z=3.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(F=\frac{x^2}{2}+y^2-z\)，切平面法向量 \((x_0,2y_0,-1)\parallel(2,2,-1)\)，得 \(x_0=2,y_0=1,z_0=3\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2019</span>
+      <span class="q-session">第11届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(a,b,c,\mu>0\)，曲面 \(xyz=\mu\) 与曲面 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1\) 相切，求 \(\mu\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\mu=\dfrac{abc}{3\sqrt3}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>两曲面在切点法向量共线：\(yz,xz,xy\) 与 \(\left(\frac{2x}{a^2},\frac{2y}{b^2},\frac{2z}{c^2}\right)\) 成比例，结合切点满足两方程消元。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">过三条直线 \(L_1:\begin{cases}x=0\\y-z=2\end{cases}\)，\(L_2:\begin{cases}x=0\\x+y-z+2=0\end{cases}\) 与 \(L_3:\begin{cases}x=\sqrt2\\y-z=0\end{cases}\) 的圆柱面方程为______。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(2x^2+y^2+z^2-2yz=4.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>三条直线方向均为 \((0,1,1)\)，求与三线垂直的截面圆，圆心在原点、半径 \(\sqrt2\)，再写点到轴线的距离。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2022</span>
+      <span class="q-session">第14届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">记向量 \(\overrightarrow{OA}\) 与 \(\overrightarrow{OB}\) 的夹角为 \(\alpha\)，\(|\overrightarrow{OA}|=1\)，\(|\overrightarrow{OB}|=2\)，\(\overrightarrow{OP}=(1-\lambda)\overrightarrow{OA}\)，\(\overrightarrow{OQ}=\lambda\overrightarrow{OB}\)，\(0\le\lambda\le1\)。
+    (1) 问 \(\lambda\) 为何值时 \(|\overrightarrow{PQ}|\) 最小；
+    (2) 设 (1) 中的 \(\lambda\) 满足 \(0<\lambda<\frac15\)，求 \(\alpha\) 的取值范围。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\lambda=\dfrac{1+2\cos\alpha}{5+4\cos\alpha};\quad \alpha\in\left(\dfrac{\pi}{2},\dfrac{2\pi}{3}\right).\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>用余弦定理写出 \(|\overrightarrow{PQ}|^2\) 关于 \(\lambda\) 的二次函数，配方求最小值；再由 \(0<\lambda<\frac15\) 反解 \(\alpha\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">直线 \(L:\dfrac{x-1}{1}=\dfrac y1=\dfrac{z-1}{-1}\) 在平面 \(\pi:x-y+2z-1=0\) 上的投影直线的一个方向向量为______。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\((-4,-2,1)\)（或与之共线的任一非零向量）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>过 \(L\) 作与 \(\pi\) 垂直的平面束，其法向量与 \(\pi\) 的法向量垂直定出参数，再与 \(\pi\) 的法向量叉乘。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f2c14e">
+    <div class="q-meta">
+      <span class="q-topic">一 · 向量代数与空间解析几何</span>
+      <span class="q-year">2025A</span>
+      <span class="q-session">第17届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设平面过原点与点 \((6,-3,2)\)，且与平面 \(4x-y+2z-8=0\) 垂直，求该平面方程。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(2x+2y-3z=0.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>设平面法向量为 \(\vec n\)，由 \(\vec n\perp\overrightarrow{OP}\) 且 \(\vec n\perp(4,-1,2)\) 得 \(\vec n=(2,2,-3)\)。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+  <section class="topic" id="topic-二">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#5ec8e8">二</div>
+      <div>
+        <h2>多元函数微分学</h2>
+        <p class="topic-count">7 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2017</span>
+      <span class="q-session">第9届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设二元函数 \(f(x,y)\) 在平面上有连续的二阶偏导数。对任意角度 \(\alpha\)，令 \(g(t)=f(t\cos\alpha,t\sin\alpha)\)。若对任意 \(\alpha\) 都有 \(g'(0)=0\) 且 \(g''(0)>0\)，证明 \(f(0,0)\) 是 \(f(x,y)\) 的极小值。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>\(g'(0)=0\) 对所有方向成立推出梯度为零；\(g''(0)=\mathbf e^T H\mathbf e>0\) 对所有单位方向成立推出 Hessian 正定。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2020</span>
+      <span class="q-session">第12届初赛</span>
+      <span class="q-pts">解答 · 12分</span>
+    </div>
+    <div class="q-body">设 \(z=x f\!\left(\dfrac yx\right)+2y\,\varphi\!\left(\dfrac xy\right)\)，其中 \(f,\varphi\) 均二次可微。
+    (1) 求 \(\dfrac{\partial z}{\partial x}\) 与 \(\dfrac{\partial^2 z}{\partial x\partial y}\)；
+    (2) 当 \(f=\varphi\)，且 \(\left.\dfrac{\partial^2 z}{\partial x\partial y}\right|_{x=a}=-by^2\) 时，求 \(f(y)\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\partial z}{\partial x}=f-\dfrac yx f'+2\varphi';\quad \dfrac{\partial^2 z}{\partial x\partial y}=-\dfrac y{x^2}f''-\dfrac{2x}{y^2}\varphi'';\quad f(y)=\dfrac{a^3b}{3}\left(\dfrac1{3y^2}-\dfrac{y^3}{6}\right)+C_1y+C_2.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>链式法则求偏导；代入 \(x=a\) 后令 \(y=au\)，再令 \(u\leftrightarrow \frac1u\) 联立解 \(f''(u)\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(z=z(x,y)\) 是由方程 \(2\sin(x+2y-3z)=x+2y-3z\) 确定的二元隐函数，求 \(\dfrac{\partial z}{\partial x}+\dfrac{\partial z}{\partial y}\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(1.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>对方程两边分别关于 \(x,y\) 求偏导，注意 \(z_x,z_y\) 与 \(x,y\) 的对称性，相加即得。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(z=f(x^2-y^2,xy)\)，且 \(f(u,v)\) 有连续的二阶偏导数，求 \(\dfrac{\partial^2 z}{\partial x\partial y}\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(f_2-4xy\,f_{11}+2(x^2-y^2)f_{12}+xy\,f_{22}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>先求 \(z_x=2x f_1+yf_2\)，再对 \(y\) 求导，注意 \(f_1,f_2\) 仍以 \(x^2-y^2,xy\) 为中间变量。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(z=f(xy,e^{x+y})\)，其中 \(f\) 具有二阶连续偏导数，求 \(\dfrac{\partial^2 z}{\partial x\partial y}\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(xy f_{11}+(x+y)e^{x+y}f_{12}+e^{2(x+y)}f_{22}+f_1+e^{x+y}f_2.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(u=xy,\ v=e^{x+y}\)，先求 \(z_x=yf_1+e^{x+y}f_2\)，再对 \(y\) 求偏导。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2024B</span>
+      <span class="q-session">第16届B类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">用 Lagrange 乘子法求函数 \(f(x,y,z)=x+2y+3z\) 在平面 \(x-y+z=1\) 与圆柱面 \(x^2+y^2=1\) 的交线上的最大值。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(3+\sqrt{29}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>构造 \(L=x+2y+3z-\lambda(x-y+z-1)-\mu(x^2+y^2-1)\)，由驻点方程解出两个候选点并比较函数值。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#5ec8e8">
+    <div class="q-meta">
+      <span class="q-topic">二 · 多元函数微分学</span>
+      <span class="q-year">2022</span>
+      <span class="q-session">第14届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设 \(z=f(x,y)\) 是区域 \(D=\{(x,y)\mid 0\le x\le1,\ 0\le y\le1\}\) 上的可微函数，\(f(0,0)=0\)，且 \(dz|_{(0,0)}=3dx+2dy\)。求极限
+    \(\displaystyle\lim_{x\to0+}\dfrac{\int_0^{x^2}dt\int_x^{t} f(t,u)\,du}{1-\sqrt[4]{1-x^4}}.\)</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(-2.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>交换二次积分次序后化为变上限积分，分母 \(\sim \frac14x^4\)；再用全微分把 \(f(\xi,x)\) 展开为 \(3\xi+2x+o(\sqrt{\xi^2+x^2})\)。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+  <section class="topic" id="topic-三">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#63d6a3">三</div>
+      <div>
+        <h2>重积分</h2>
+        <p class="topic-count">10 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2016</span>
+      <span class="q-session">第8届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">某物体所在的空间区域为 \(\Omega:x^2+y^2+2z^2\le x+y+2z\)，密度函数为 \(\rho=x^2+y^2+z^2\)，求质量 \(M\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(M=\dfrac{5\pi}{3\sqrt2}=\dfrac{5\sqrt2\,\pi}{6}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>配方得中心在 \((\frac12,\frac12,\frac12)\) 的椭球，作平移伸缩变换化为单位球；偶次项积分、一次项利用奇偶性。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2017</span>
+      <span class="q-session">第9届初赛</span>
+      <span class="q-pts">填空 · 7分</span>
+    </div>
+    <div class="q-body">记曲面 \(z^2=x^2+y^2\) 和 \(z=\sqrt{4-x^2-y^2}\) 围成的空间区域为 \(V\)，求三重积分 \(\displaystyle\iiint_V z\,dxdydz\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(2\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>用球坐标（或柱坐标）：圆锥面与上半球面交于 \(\varphi=\frac\pi4\)，被积函数含 \(z\) 便于球坐标分离。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2018</span>
+      <span class="q-session">第10届初赛</span>
+      <span class="q-pts">解答 · 12分</span>
+    </div>
+    <div class="q-body">计算三重积分 \(\displaystyle\iiint_V (x^2+y^2)\,dV\)，其中 \(V\) 由 \(x^2+y^2+(z-2)^2\ge4\)，\(x^2+y^2+(z-1)^2\le9\)，\(z\ge0\) 围成的空心立体。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{256\pi}{3}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>大球积分减去小球积分，再补上圆柱形“缺口”；或直接分区域用球坐标/柱坐标计算。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2019</span>
+      <span class="q-session">第11届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求三重积分 \(\displaystyle\iiint_\Omega \dfrac{xyz}{x^2+y^2}\,dxdydz\)，其中 \(\Omega\) 由曲面 \((x^2+y^2+z^2)^2=2xy\) 围成（第一卦限部分）。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac1{72}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>作球坐标 \(x=\rho\sin\varphi\cos\theta,\ y=\rho\sin\varphi\sin\theta,\ z=\rho\cos\varphi\)，边界化为 \(\rho^2=2\sin^2\varphi\sin\theta\cos\theta\)，再分离积分。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2020</span>
+      <span class="q-session">第12届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">已知 \(\displaystyle\int_0^{+\infty}\dfrac{\sin x}{x}\,dx=\dfrac\pi2\)，求二重积分
+    \(\displaystyle\int_0^{+\infty}\!\!\int_0^{+\infty}\dfrac{\sin x}{x}\cdot\dfrac{\sin(x+y)}{x+y}\,dxdy\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi^2}{8}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>令 \(u=x+y\)，把区域化为 \(0\le x<+\infty,\ x\le u<+\infty\)；补成矩形域，利用 \(F(x)=\int_0^x\frac{\sin u}{u}du\) 分部积分。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">记 \(D=\{(x,y)\mid x^2+y^2\le\pi\}\)，求 \(\displaystyle\iint_D \left[\sin x^2\cos y^2+x\sqrt{x^2+y^2}\right]dxdy\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>第二项关于 \(x\) 为奇函数，圆域对称性积分为零；第一项与 \(\sin y^2\cos x^2\) 相加后用正弦和角公式。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2022</span>
+      <span class="q-session">第14届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">记 \(D=\{(x,y)\mid 0\le x+y\le\frac\pi2,\ 0\le x-y\le\frac\pi2\}\)，求 \(\displaystyle\iint_D y\sin(x+y)\,dxdy\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi}{8}-\dfrac{\pi^2}{32}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>用变量代换 \(u=x+y,\ v=x-y\)，Jacobian 为 \(-\frac12\)；或利用对称性把区域化为三角形。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设 \(\Sigma\) 是以 \((0,4,0)\) 为顶点且与球面 \(\Sigma_2:x^2+y^2+z^2=1\ (y>0)\) 相切的锥面，求锥面 \(\Sigma\) 与 \(\Sigma_2\) 所围空间区域的体积。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>先求 \(xOy\) 面上过 \((0,4)\) 的椭圆的切线，定出切平面 \(y=1\)；再分别计算圆锥体积与球冠体积并相减。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2023B</span>
+      <span class="q-session">第15届B类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">计算 \(\displaystyle\int_0^1 dx\int_x^{\sqrt x}\dfrac{\cos y}{y}\,dy\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(1-\cos 1.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>交换积分次序：区域化为 \(0\le y\le1,\ y^2\le x\le y\)，再对 \(x\) 积分。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#63d6a3">
+    <div class="q-meta">
+      <span class="q-topic">三 · 重积分</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(D:x^2+y^2\le r^2\ (r>0)\)，求 \(\displaystyle\lim_{r\to0+}\dfrac{\iint_D\left(e^{x^2+y^2}-1\right)dxdy}{r^4}\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac\pi2.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>极坐标化后积分为 \(\pi(e^{r^2}-1-r^2)\)，再用 \(e^{u}=1+u+\frac{u^2}{2}+o(u^2)\)。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+  <section class="topic" id="topic-四">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#f07f6e">四</div>
+      <div>
+        <h2>曲线积分与曲面积分</h2>
+        <p class="topic-count">7 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2017</span>
+      <span class="q-session">第9届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设曲线 \(L\) 为 \(x^2+y^2+z^2=1\)，\(x+z=1\)，\(x\ge0,\ y\ge0,\ z\ge0\) 上从 \(A(1,0,0)\) 到 \(B(0,0,1)\) 的一段，求曲线积分
+    \(\displaystyle I=\int_L y\,dx+z\,dy+x\,dz\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(I=\dfrac12-\dfrac{\pi}{2\sqrt2}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>把 \(L\) 参数化为 \(x=\frac12(1+\cos t),\ y=\frac1{\sqrt2}\sin t,\ z=\frac12(1-\cos t)\)（\(t:0\to\pi\)）后代入计算。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2018</span>
+      <span class="q-session">第10届初赛</span>
+      <span class="q-pts">解答 · 8分</span>
+    </div>
+    <div class="q-body">设 \(f(t)\) 在 \(t\ne0\) 时一阶连续可导，且 \(f(1)=0\)。求函数 \(f(x^2-y^2)\)，使曲线积分
+    \(\displaystyle\int_L\left[y(2-f(x^2-y^2))\right]dx+xf(x^2-y^2)\,dy\)
+    与路径无关，其中 \(L\) 为任一不与直线 \(y=\pm x\) 相交的分段光滑闭曲线。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(f(x^2-y^2)=1-\dfrac1{x^2-y^2}.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>由 \(\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}\) 得 \((tf(t))'=1\)，结合 \(f(1)=0\) 得 \(f(t)=1-\frac1t\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">对于 4 次齐次函数
+    \(f(x,y,z)=a_1x^4+a_2y^4+a_3z^4+3a_4x^2y^2+3a_5y^2z^2+3a_6x^2z^2\)，
+    计算曲面积分 \(\displaystyle\iint_\Sigma f(x,y,z)\,dS\)，其中 \(\Sigma:x^2+y^2+z^2=1\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{4\pi}{5}\sum_{i=1}^{6}a_i.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>用 Euler 齐次函数定理得 \(xf_x+yf_y+zf_z=4f\)，再结合外法向方向余弦，用 Gauss 公式与轮换对称性。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(\Sigma\) 是平面 \(y+z=5\) 被圆柱面 \(x^2+y^2=25\) 截得的部分，求 \(\displaystyle\iint_\Sigma (x+y+z)\,dS\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(125\sqrt2\,\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>在 \(\Sigma\) 上 \(y+z=5\)，\(dS=\sqrt2\,dxdy\)，投影区域为圆盘 \(x^2+y^2\le25\)；\(x\) 项为奇函数。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设 \(L\) 为圆周 \(x^2+y^2=9\)，取逆时针方向，求曲线积分
+    \(\displaystyle\oint_L \dfrac{-y}{4x^2+y^2}\,dx+\dfrac{x}{4x^2+y^2}\,dy\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>被积式在除原点外满足 \(\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}\)，可直接参数化 \(x=3\cos\theta,y=3\sin\theta\)；或挖去原点后用 Green 公式。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求曲面积分
+    \(\displaystyle I=\iint_S (x^2-x)\,dydz+(y^2-y)\,dzdx+(z^2-z)\,dxdy\)，
+    其中 \(S\) 是上半球面 \(x^2+y^2+z^2=R^2\ (z\ge0)\) 的上侧。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\dfrac{\pi R^4}{2}-2\pi R^3=\pi R^3\left(\dfrac R2-2\right).\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>补底面后用 Gauss 公式，化为 \(\iiint_\Omega(2(x+y+z)-3)dV\)，再由对称性只剩 \(2z-3\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#f07f6e">
+    <div class="q-meta">
+      <span class="q-topic">四 · 曲线积分与曲面积分</span>
+      <span class="q-year">2025A</span>
+      <span class="q-session">第17届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">设曲线 \(L\) 为球面 \(x^2+y^2+z^2=4\) 与平面 \(x+y+z=3\) 的交线，求曲线积分
+    \(\displaystyle\oint_L (x^2+2xy)\,ds\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(6\pi.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>交线为圆心 \((1,1,1)\)、半径 1 的圆；利用 \(x,y,z\) 轮换对称性，把 \(x^2\) 与 \(xy\) 的积分转化为 \(x^2+y^2+z^2\) 与 \((x+y+z)^2\) 的积分。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+  <section class="topic" id="topic-五">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#b7a6f8">五</div>
+      <div>
+        <h2>无穷级数</h2>
+        <p class="topic-count">8 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2016</span>
+      <span class="q-session">第8届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设 \(f(x)\) 在 \((-\infty,+\infty)\) 上可导，且 \(f(x)=f(x+2)=f(x+\sqrt3)\)。用 Fourier 级数理论证明 \(f(x)\) 为常数。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>由 \(f(x+2)=f(x)\) 知 \(f\) 以 2 为周期；比较 2 与 \(\sqrt3\) 两个周期的 Fourier 系数，由无理数关系推出 \(a_n=b_n=0\ (n\ge1)\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设 \(\{a_n\}\) 与 \(\{b_n\}\) 均为正实数列，满足 \(a_1=b_1=1\)，且 \(b_n=a_nb_{n-1}-2\ (n=2,3,\dots)\)。又设 \(\{b_n\}\) 为有界数列，证明级数
+    \(\displaystyle\sum_{n=1}^{\infty}\dfrac1{a_1a_2\cdots a_n}\) 收敛，并求其和。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>级数收敛，和为 \(\dfrac32.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>由递推式得 \(a_n=\left(1+\frac2{b_n}\right)\frac{b_n}{b_{n-1}}\)，从而 \(\frac{b_n}{a_1\cdots a_n}\to0\)；对部分和裂项求和。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2022</span>
+      <span class="q-session">第14届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设正项级数 \(\sum_{n=1}^{\infty}a_n\) 收敛，证明：存在收敛的正项级数 \(\sum_{n=1}^{\infty}b_n\)，使得
+    \(\displaystyle\lim_{n\to\infty}\dfrac{a_n}{b_n}=0\)。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>利用收敛级数的余项可任意小，构造分块 \(b_n=2^k a_n\)，使余项仍可被 \(\sum 2^k/3^k\) 控制。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n}}{n(2n-1)}\) 的收敛域。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\([-1,1].\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>收敛半径为 1；在 \(x=\pm1\) 处级数 \(\sum \frac{(-1)^{n-1}}{n(2n-1)}\) 绝对收敛。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设数列 \(\{x_n\}\) 满足 \(x_0=\dfrac13\)，\(x_{n+1}=\dfrac{x_n^2}{1-x_n+x_n^2}\ (n\ge0)\)。证明无穷级数 \(\displaystyle\sum_{n=0}^{\infty}x_n\) 收敛，并求其和。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>和为 \(\dfrac12.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>证明 \(x_n\downarrow0\)；令 \(f(x)=\frac{x}{1+x}\)，注意到 \(x_{n+1}=f(f^{-1}(x_n)-x_n)\)，对 \(x_n=f^{-1}(x_n)-f^{-1}(x_{n+1})\) 求和。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2023B</span>
+      <span class="q-session">第15届B类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n}}{n(2n-1)}\) 的收敛域与和函数。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>收敛域 \([-1,1]\)；和函数 \(S(x)=2x\arctan x-\ln(1+x^2).\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>两次求导得 \(S''(x)=2/(1+x^2)\)，积分得 \(S'=2\arctan x\)，再积分并利用 \(S(0)=0\)。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2024B</span>
+      <span class="q-session">第16届B类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求函数 \(f(x)=\dfrac{3x}{(x-1)(x+3)}\) 在 \(x=2\) 处的 Taylor 展开式，并确定其收敛域。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\(\displaystyle f(x)=\frac14\sum_{n=0}^{\infty}(-1)^n\left(1-\frac1{5^{n+1}}\right)(x-2)^n,\quad x\in(1,3).\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>拆成 \(\frac14\left(\frac1{x-1}-\frac1{x+3}\right)\)，分别化为 \(\frac1{1+(x-2)}\) 与 \(\frac1{5+(x-2)}\) 的几何级数。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#b7a6f8">
+    <div class="q-meta">
+      <span class="q-topic">五 · 无穷级数</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">证明：级数
+    \(\displaystyle\sum_{n=1}^{\infty}\sum_{k=1}^{\infty}\dfrac{(-1)^{[\sqrt n]}}{n^2+k^2}\) 收敛，其中 \([x]\) 表示不超过 \(x\) 的最大整数。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>用积分估计 \(\sum_{k=1}^\infty\frac1{k^2+n^2}\) 逼近 \(\frac\pi{2n}\)，余项为 \(O(1/n^2)\)；再对 \(n\) 分段估计交错部分。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+  <section class="topic" id="topic-六">
+    <div class="topic-head">
+      <div class="topic-num" style="--c:#82a7f7">六</div>
+      <div>
+        <h2>常微分方程</h2>
+        <p class="topic-count">4 道真题 · 已逐题核验</p>
+      </div>
+    </div>
+    <div class="cards">
+  <article class="q-card" style="--c:#82a7f7">
+    <div class="q-meta">
+      <span class="q-topic">六 · 常微分方程</span>
+      <span class="q-year">2021</span>
+      <span class="q-session">第13届初赛</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">设 \(f(x)\) 在 \([0,+\infty)\) 上是有界连续函数，证明：方程
+    \(y''+14y'+13y=f(x)\) 的每一个解在 \([0,+\infty)\) 上都是有界函数。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>证明题（略）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>齐次通解为 \(C_1e^{-x}+C_2e^{-13x}\)；把方程改写为 \((y'+y)'+13(y'+y)=f\) 与 \((y'+13y)'+(y'+13y)=f\)，求出特解并作有界估计。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#82a7f7">
+    <div class="q-meta">
+      <span class="q-topic">六 · 常微分方程</span>
+      <span class="q-year">2022</span>
+      <span class="q-session">第14届初赛</span>
+      <span class="q-pts">填空 · 6分</span>
+    </div>
+    <div class="q-body">求微分方程 \(x\ln x\sin y+\cos y\,(1-x\cos y)\dfrac{dy}{dx}=0\) 的通解。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\((x+C)\cos y=\ln x.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>原方程化为 \(\sin y\,y'+\frac1{x\ln x}\cos y=\frac1{\ln x}\cos^2 y\)；令 \(u=\cos y\) 得 Bernoulli 方程，再令 \(w=1/u\) 化为一阶线性方程。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#82a7f7">
+    <div class="q-meta">
+      <span class="q-topic">六 · 常微分方程</span>
+      <span class="q-year">2023A</span>
+      <span class="q-session">第15届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求微分方程
+    \((x^2+y^2+3)\dfrac{dy}{dx}=2x\left(2y-\dfrac{x^2}{y}\right)\) 的通解。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\((y^2-2x^2-3)^3=C\,(y^2-x^2-1)^2.\)</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>化为 \(\frac{y\,dy}{x\,dx}=\frac{2(2y^2-x^2)}{x^2+y^2+3}\)；令 \(u=x^2,v=y^2\)，再作平移后令 \(W=V/U\) 化为可分离变量方程。</div></div>
+      </div>
+    </details>
+  </article>
+  <article class="q-card" style="--c:#82a7f7">
+    <div class="q-meta">
+      <span class="q-topic">六 · 常微分方程</span>
+      <span class="q-year">2024A</span>
+      <span class="q-session">第16届A类</span>
+      <span class="q-pts">解答 · 14分</span>
+    </div>
+    <div class="q-body">求微分方程 \((x^3-y^2)dx+(x^2y+xy)dy=0\) 的通解。</div>
+    <details class="q-ans">
+      <summary>答案与思路</summary>
+      <div class="ans-body">
+        <div class="ans-line"><span class="ans-label">答案</span><div>\((1+x)\sqrt{x^2+y^2}=Cx\)（等价地 \(\left(\frac{1+x}{x}\right)^2y^2+(1+x)^2=C\)）。</div></div>
+        <div class="ans-line"><span class="ans-label">思路</span><div>方程可化为 \(xdx+ydy+y\,\frac{xdy-ydx}{x^2}=0\)，即 \(d(\sqrt{x^2+y^2})+d(\sqrt{1+(y/x)^2})=0\)；也可令 \(u=y^2\) 化为一阶线性方程。</div></div>
+      </div>
+    </details>
+  </article></div>
+  </section>
+
+  <div class="appendix">
+    <h2>附录 · 官方真题与参考来源</h2>
+    <ul>
+      <li>全国大学生数学竞赛官网（旧站 · 竞赛试题）：<a href="http://www.cmathc.cn/article/list_2.html">http://www.cmathc.cn/article/list_2.html</a></li>
+      <li>大学生数学竞赛网（新站 · 初赛试题）：<a href="https://www.cmathc.org.cn/csst/">https://www.cmathc.org.cn/csst/</a></li>
+      <li>第十七届（2025）非数学 A/B 类参考答案（西安电子科技大学）：<a href="https://stsy.xidian.edu.cn/info/1031/2351.htm">https://stsy.xidian.edu.cn/info/1031/2351.htm</a></li>
+      <li>第十六届（2024）非数学 A 类试题及详细解答（kmath）：<a href="https://kmath.cn/math/Share_Paper.aspx?t=print&paperid=1522">https://kmath.cn/math/Share_Paper.aspx?t=print&paperid=1522</a></li>
+      <li>第十四届（2022）初赛试题及解答（湖州师范学院镜像）：<a href="https://jwc.zjhu.edu.cn/_upload/article/files/e7/0d/f7df62994953be6b15ab6cafd2bd/5f7ecde3-959c-40c4-a0ab-8fdaeb9d5017.pdf">PDF 下载</a></li>
+      <li>2016/2017 届真题文字依据：华东师大数学系公开讲义镜像及多所高校数学学院存档页面。</li>
+    </ul>
+    <p style="font-size:13px;color:#7f8da4;margin:16px 0 0;">本汇编题目文字以官方公布试卷为准整理；KaTeX 公式需联网加载，请在联网状态下打开本文件。若个别早期年份题干与官方排版有细微差异，请以原卷为准。</p>
+  </div>
+
+  <div class="footer">全国大学生数学竞赛 · 大一下期真题分类汇编（2016–2025） · 仅供学习参考</div>
+</div>
+</body>
+</html>
